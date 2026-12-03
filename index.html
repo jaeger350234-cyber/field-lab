@@ -181,7 +181,6 @@ body[data-field-guided-lesson=true]:has(#fg-scene-guide:not([hidden])) #ws-ui .f
 #fg-evidence #fg-c-row .fg-meter i{background:#f4c795}
 #fg-evidence #fg-c-row [data-sign=negative]{background:#b8b5e4}
 @media(max-width:759px),(max-width:979px) and (pointer:coarse) and (not (any-pointer:fine)) and (not (any-hover:hover)){#fg-evidence #fg-samples{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#field-guide-next #fg-model-policy{font-size:11px;color:#a9bfcb;margin:7px 0}
 
 /* The workbench has three deliberate zones: instruction, manipulation, evidence. */
 body[data-field-guided-lesson=true]{--field-left:clamp(272px,23vw,360px);--field-paper:#10191f;--field-line:#364954;--field-teal:#a6e5df;--field-secondary:#aac0cc}
@@ -204,9 +203,6 @@ body[data-field-guided-lesson=true]{--field-left:clamp(272px,23vw,360px);--field
 #fg-plot text{fill:#c2dce3;text-anchor:middle;font:10px ui-monospace,monospace}
 #fg-review{margin-top:13px;padding:11px 0;border-top:1px solid var(--field-line)}
 #fg-review h4{font-size:15px;margin:3px 0;font-weight:680}#fg-review p{font-size:13px;line-height:1.55}#fg-review output{display:block;font:12px ui-monospace,monospace;color:var(--field-teal);margin-top:6px}
-#fg-model-status{border-top:1px solid var(--field-line);margin-top:10px;padding-top:9px;font-size:12px;color:#b6d4d9}
-#fg-model-status summary{cursor:pointer}#fg-model-policy[data-state=ready]{color:var(--field-teal)}
-#fg-model-progress progress{width:100%;height:5px;accent-color:var(--field-teal)}
 body[data-field-guided-lesson=true] #ws-ui:not(.mobile) #ws-viewbar{left:calc(29px + var(--field-left))}
 @media(max-width:759px),(max-width:979px) and (pointer:coarse) and (not (any-pointer:fine)) and (not (any-hover:hover)){
  #field-guide-next{width:calc(100vw - 18px);max-height:48dvh;background:#10191f;padding-bottom:1px}
@@ -220,10 +216,8 @@ body[data-field-guided-lesson=true] #ws-ui:not(.mobile) #ws-viewbar{left:calc(29
  #fg-evidence .fg-observation>div{padding:5px}
  #fg-evidence .fg-observation strong{font-size:17px}
  #fg-evidence .fg-evidence-caption,#fg-plot{display:none}
- #fg-model-status{display:none}
- #field-guide-next:is([data-stage="0"],[data-stage="8"]) #fg-model-status{display:block}
  #fg-review{margin-top:7px;padding:6px 0}
- #field-guide-next[data-compact=true] :is(#fg-review,#fg-model-status){display:none}
+ #field-guide-next[data-compact=true] #fg-review{display:none}
 }
 @media(prefers-reduced-motion:reduce){#field-guide-next *,#fg-evidence *{scroll-behavior:auto!important;transition:none!important}}
 #fg-scene-handle svg{position:static;width:20px;height:20px;overflow:visible;pointer-events:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
@@ -4191,7 +4185,7 @@ function createFieldTutor({ask, hint, state, focusTask}){
   el('condition').textContent=c.setting;
   el('live-control').textContent=c.axisLabel;el('live-control-unit').textContent=c.scale;el('live-measure').textContent=c.metric;el('live-unit').textContent=c.unit;el('sample-unit').textContent=c.unit;
   el('control-label').textContent='微调 · '+c.axisLabel;
-  updateModelLabel();
+  tutor?.status();
   el('branch').textContent=route?(route.source==='model'?'AI 选定':'规则选定')+' · '+(route.id==='repair'?'概念复测':'迁移挑战'):'';
   el('branch-focus').textContent=route?.focus||'';
   el('c-row').hidden=!route;
@@ -4337,10 +4331,6 @@ function createFieldTutor({ask, hint, state, focusTask}){
    if(turn===nonce&&stage===8){lessonReview=reviewed;drawReview();tutor?.follow(x.advice);}
   }).catch(()=>{});
  }
- function updateModelLabel(){
-  const label=el('model-policy');
-  if(label){const x=window.FIELD_MODEL?.getState();label.textContent=x?.ready?'AI 导师在线 · 本机推理':x?.status==='loading'?'AI 导师准备中 · 可先做实验':'课程引导可用 · 模型状态';label.dataset.state=x?.status||'idle';}tutor?.status();
- }
  function drawReview(){
   const node=el('review');if(!node)return;
   node.hidden=!lessonReview;
@@ -4368,7 +4358,7 @@ function createFieldTutor({ask, hint, state, focusTask}){
   const evidence=document.createElement('aside');
   evidence.id='fg-evidence';evidence.hidden=true;evidence.setAttribute('aria-label','实验记录');
   evidence.innerHTML='<h3>实验记录</h3><p class="fg-evidence-caption">实测与对照</p><section class="fg-observation" aria-label="实时读数"><div><span id="fg-live-control">调整量</span><strong id="fg-live-r">—</strong><small id="fg-live-control-unit"></small></div><div><span id="fg-live-measure">测量</span><strong id="fg-live-e">—</strong><small id="fg-live-unit"></small></div></section><dl class="fg-condition"><dt>固定条件</dt><dd id="fg-condition"></dd></dl><div id="fg-samples" aria-label="两次测量"><h4>对照读数 <small id="fg-sample-unit"></small></h4><div class="fg-sample"><div><span><b>A</b> <span id="fg-a-r"></span></span><strong id="fg-a-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-a-bar"></i></div></div><div class="fg-sample"><div><span><b>B</b> <span id="fg-b-r"></span></span><strong id="fg-b-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-b-bar"></i></div></div><div class="fg-sample" id="fg-c-row" hidden><div><span><b>C</b> <span id="fg-c-r"></span></span><strong id="fg-c-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-c-bar"></i></div></div></div><dl class="fg-condition"><dt>你的预测</dt><dd id="fg-prediction">待预测</dd></dl><dl class="fg-condition fg-result" id="fg-result" hidden><dt id="fg-ratio-label">实测 B ÷ A</dt><dd id="fg-ratio">—</dd></dl>';
-  evidence.insertAdjacentHTML('beforeend','<svg id="fg-plot" viewBox="0 0 260 136" role="img" hidden></svg><section id="fg-review" aria-live="polite" hidden><small id="fg-review-label"></small><h4 id="fg-review-focus"></h4><p id="fg-review-text"></p><output id="fg-review-data"></output></section><details id="fg-model-status"><summary id="fg-model-policy"></summary><div id="fg-model-progress"></div></details>');
+  evidence.insertAdjacentHTML('beforeend','<svg id="fg-plot" viewBox="0 0 260 136" role="img" hidden></svg><section id="fg-review" aria-live="polite" hidden><small id="fg-review-label"></small><h4 id="fg-review-focus"></h4><p id="fg-review-text"></p><output id="fg-review-data"></output></section>');
   panel.append(evidence);
   tutor=createFieldTutor({
    state:()=>window.FIELD_MODEL?.getState(),
@@ -4409,7 +4399,6 @@ function createFieldTutor({ask, hint, state, focusTask}){
   };
   el('repeat').onclick=()=>{tutor?.activity();tutor?.follow(el('prompt').textContent);};
   el('hint').onclick=()=>{tutor?.activity();const tip=['先猜，不用马上答对。等实测完再推翻或验证。','记录右侧当前 '+c.metric+'；第一组调整量是 '+label(c.a)+'。',c.move,'把第二组读数和第一组对照，注意大小和正负号。',c.explain,'可以继续等老师选题，也可以用规则继续。',route?.question,'记录 C 是你刚测的，核对单位和负号。',c.next][stage];tutor?.follow(tip);};
-  window.FIELD_MODEL?.bind(el('model-progress'));
   el('write-evidence').addEventListener('input',()=>tutor?.activity());el('write-evidence').onsubmit=submitEvidence;el('use-rules').onclick=()=>startRoute(null);
   el('restart').onclick=reset;el('exit').onclick=()=>stop(true);el('next').onclick=()=>jump(chapter+1);el('report').onclick=downloadReport;el('chapters').onchange=e=>jump(Number(e.target.value));
   el('fold').onclick=()=>{const open=el('fold').getAttribute('aria-expanded')==='true';panel.dataset.compact=String(open);el('fold').setAttribute('aria-expanded',String(!open));el('fold').textContent=open?'展开引导':'收起'};
@@ -4425,7 +4414,7 @@ function createFieldTutor({ask, hint, state, focusTask}){
  });
  addEventListener('field:mode-change',e=>{if(!panel||panel.hidden||e.detail?.level==='guided')return;stop(false)});
  addEventListener('field:model-work',()=>{if(panel&&!panel.hidden)tutor?.status();});
- addEventListener('field:model-status',()=>{if(panel&&!panel.hidden)updateModelLabel();});
+ addEventListener('field:model-status',()=>{if(panel&&!panel.hidden)tutor?.status();});
  window.FIELD_GUIDE_PROGRESS=Object.freeze({state:()=>({chapter,stage,unlocked:unlocked(),passed:chapters.filter((_,i)=>results[i]?.passed).length,baseline,achieved,extraReading,route:route?{id:route.id,target:route.target,source:route.source}:null})});
 })();
 </script></body></html>
