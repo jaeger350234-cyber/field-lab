@@ -381,6 +381,92 @@ body[data-field-guided-lesson=true] #ws-ui .ws-top{border-bottom-color:#354550}
  #field-guide-next,#field-guide-next[data-compact=true]{bottom:calc(max(9px,env(safe-area-inset-bottom)) + var(--ft-visible-height,0px) + 38px)}
 }
 @media(prefers-reduced-motion:reduce){#field-tutor .ft-thinking .ft-words::after{animation:none}}
+
+/* A single task rail, a clear stage, and a separate instrument readout. */
+body[data-field-guided-lesson=true]{--field-left:clamp(218px,23vw,342px);--fg-evidence-width:clamp(166px,20vw,270px);--fg-rail-left:16px}
+#field-guide-next{left:var(--fg-rail-left);width:var(--field-left);top:77px;max-height:max(106px,calc(100dvh - 112px - var(--ft-visible-height,210px)));background:#0e181e;border-radius:7px}
+#field-guide-next header{padding:7px 10px;background:#142129}
+#field-guide-next header button{min-height:30px;font-size:12px}
+#field-guide-next .fg-body{padding:11px 12px 14px}
+#field-guide-next #fg-chapter-title{display:none}
+#field-guide-next #fg-road{margin-top:9px}
+#field-guide-next .fg-task-label{display:block;color:#a1d3d4;font-size:11px;margin-top:13px}
+#field-guide-next h2{font-size:clamp(19px,1.85vw,27px);margin:2px 0 7px;line-height:1.17}
+#field-guide-next #fg-quiz{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:8px}
+#field-guide-next #fg-quiz button,#field-guide-next #fg-reason button{min-height:31px;text-align:left;font-size:13px;padding:5px 8px}
+#field-guide-next #fg-evidence{top:77px;width:var(--fg-evidence-width);right:16px;max-height:calc(100dvh - 105px);overflow:auto}
+body[data-field-guided-lesson=true] #ws-ui:not(.mobile) #ws-viewbar{left:calc(var(--fg-rail-left) + var(--field-left) + 13px)}
+.fg-sr,#field-guide-next #fg-feedback,#field-guide-next #fg-prompt{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#field-guide-next.fg-attention{animation:fg-attend .75s ease-out}
+@keyframes fg-attend{0%,100%{border-color:#364954}40%{border-color:#b5dedc}}
+#field-tutor{left:var(--fg-rail-left);right:auto;width:var(--field-left);bottom:17px}
+#field-tutor .ft-head{height:58px;padding:2px 1px 0;align-items:center}
+#field-tutor .ft-fold{padding-inline:4px}
+#field-tutor .ft-log{height:clamp(97px,15vh,154px);padding:4px 1px;gap:6px}
+#field-tutor .ft-message{max-width:94%;padding:6px 9px 7px;font-size:13px}
+#field-tutor .ft-student{max-width:87%}
+#field-tutor .ft-leaving{left:1px}
+#field-tutor .ft-student.ft-leaving{right:1px}
+#field-tutor .ft-actions{padding:3px 1px}
+#field-tutor .ft-actions .ft-go{display:inline-flex;align-items:center;gap:2px;color:#a9d9d6;background:transparent;font-size:11px;min-height:26px;padding:0}
+#field-tutor .ft-go svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#field-tutor .ft-form{margin:4px 0 0}
+#field-ahu-avatar[data-placement=dock]{bottom:auto;transform:none;display:flex;align-items:center;text-align:left;gap:5px;max-width:calc(var(--field-left) - 42px)}
+#field-ahu-avatar[data-placement=dock] .ft-face{width:54px;height:54px}
+#field-ahu-avatar[data-placement=dock] strong{font-size:15px;letter-spacing:0}
+#field-ahu-avatar[data-placement=dock] p{font-size:10px}
+@media(min-width:1000px){
+ #field-ahu-avatar[data-placement=dock] .ft-face{width:62px;height:62px}
+ #field-tutor .ft-head{height:64px}
+}
+@media(max-width:759px),(max-width:979px) and (pointer:coarse) and (not (any-pointer:fine)) and (not (any-hover:hover)){
+ body[data-field-guided-lesson=true]{--fg-rail-left:9px;--field-left:calc(100vw - 18px)}
+ #field-guide-next,#field-guide-next[data-compact=true]{top:auto;bottom:calc(max(9px,env(safe-area-inset-bottom)) + var(--ft-visible-height,0px) + 6px);max-height:30dvh}
+ #field-guide-next:is([data-stage="2"],[data-stage="6"]){max-height:21dvh}
+ #field-guide-next .fg-body{padding:8px 9px}
+ #field-guide-next .fg-task-label{margin-top:7px}
+ #field-guide-next h2{font-size:18px;margin-top:1px}
+ #field-guide-next #fg-quiz{display:flex;gap:5px}
+ #field-guide-next #fg-evidence{width:auto;max-height:none;overflow:visible}
+ #field-tutor{bottom:max(9px,env(safe-area-inset-bottom))}
+ #field-tutor .ft-head{height:40px;min-height:40px}
+ #field-ahu-avatar[data-placement=dock] .ft-face{width:40px;height:40px}
+ #field-ahu-avatar[data-placement=dock] strong{font-size:12px}
+ #field-tutor .ft-log{height:clamp(74px,11vh,101px);padding-inline:3px}
+ #field-tutor .ft-message{max-width:88%}
+ #field-tutor .ft-form{margin-top:3px}
+}
+@media(max-height:690px) and (min-width:760px){
+ #field-tutor .ft-head{height:44px}
+ #field-ahu-avatar[data-placement=dock] .ft-face{width:44px;height:44px}
+ #field-tutor .ft-log{height:92px}
+ #field-guide-next .fg-task-label{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){#field-guide-next.fg-attention{animation:none}}
+#field-guide-next .fg-task-meta{margin:11px 0 2px;display:flex;justify-content:space-between;align-items:center;gap:7px}
+#field-guide-next .fg-task-meta .fg-task-label{margin:0}
+#field-guide-next .fg-repeat{padding:1px 0;font-size:11px;background:none;color:#b5cdcf;min-height:25px;border-color:transparent}
+@media(max-width:759px),(max-width:979px) and (pointer:coarse) and (not (any-pointer:fine)) and (not (any-hover:hover)){#field-guide-next .fg-task-meta{margin-top:4px}}
+@media(max-height:690px) and (min-width:760px){
+ #field-guide-next #fg-road{display:none}
+ #field-guide-next .fg-body{padding:8px 10px}
+ #field-guide-next .fg-task-meta{margin:6px 0 0}
+ #field-guide-next h2{font-size:19px}
+ #field-guide-next #fg-quiz{display:flex;gap:4px}
+ #field-guide-next #fg-quiz button{font-size:12px}
+}
+#field-guide-next header .fg-row{flex-wrap:nowrap;gap:4px}
+#field-guide-next header button,#fg-step{white-space:nowrap}
+#field-guide-next #fg-evidence .fg-condition dt{white-space:nowrap}
+@media (min-width:760px) and (max-width:1050px){
+ #field-guide-next header{gap:5px;padding-inline:7px}
+ #field-guide-next header button{font-size:11px;padding-inline:5px}
+ #fg-step{font-size:10px;letter-spacing:0}
+ #field-guide-next #fg-evidence{padding:10px}
+ #fg-evidence .fg-observation>div{padding:5px}
+ #fg-evidence .fg-observation strong{font-size:18px}
+ #fg-evidence .fg-observation small{font-size:9px}
+}
 </style></head>
 <body>
 <div id="particle-stage"><iframe id="particle" title="已封存的三维薄膜视觉模块" tabindex="-1"></iframe></div>
@@ -2500,7 +2586,7 @@ camera.position.lerpVectors(atlasPos,poseCamera.position,blend);camera.quaternio
     const t=tutor&&!tutor.hidden?tutor.getBoundingClientRect():null;
     document.documentElement.style.setProperty('--ft-visible-height',Math.ceil(t?.height||0)+'px');
     if(mobile){const top=69,bottom=dock?.getBoundingClientRect().top??h*.62;Object.assign(targetRect,{x:8,y:top,w:innerWidth-16,h:Math.max(76,bottom-top-gap)});el('ws-viewbar').style.right='12px'}
-    else{const l=(dock?.getBoundingClientRect().right??334)+gap,r=(document.getElementById('fg-evidence')?.getBoundingClientRect().width||0)+34;Object.assign(targetRect,{x:l,y:76,w:Math.max(150,innerWidth-l-r),h:Math.max(100,(t?.top??h)-90)});el('ws-viewbar').style.right='auto'}
+    else{const l=(dock?.getBoundingClientRect().right??334)+gap,r=(document.getElementById('fg-evidence')?.getBoundingClientRect().width||0)+34;Object.assign(targetRect,{x:l,y:76,w:Math.max(150,innerWidth-l-r),h:Math.max(100,h-92)});el('ws-viewbar').style.right='auto'}
     return;
    }
    if(!mobile){const l=leftClosed?18:268,r=rightClosed?18:338;Object.assign(targetRect,{x:l,y:78,w:Math.max(150,innerWidth-l-r),h:Math.max(80,h-178)})}
@@ -3832,7 +3918,7 @@ const FIELD_CPU=(()=>{
 })();
 
 /* One character, one conversation. The model is a reply strategy, not a second speaker. */
-function createFieldTutor({ask, hint, state, choose}){
+function createFieldTutor({ask, hint, state, focusTask}){
  const tray=document.createElement('aside');
  tray.id='field-tutor';tray.hidden=true;tray.setAttribute('aria-label','阿弧实验对话');
  tray.innerHTML=`<header class="ft-head"><div class="ft-id">
@@ -3873,21 +3959,20 @@ function createFieldTutor({ask, hint, state, choose}){
  }
  function entrance(n){
   finishIntro(false);introActive=true;introStep=0;goal=goals[n]||'动手做两次对照，用读数解释你看到的现象。';
-  avatar.dataset.placement='intro';avatar.dataset.mood='intro';avatar.style.bottom='';avatar.style.top='';
+  avatar.dataset.placement='intro';avatar.dataset.mood='intro';avatar.style.bottom='';avatar.style.top='';avatar.style.left='';
   introLine.hidden=false;skip.hidden=false;introLine.textContent='嗨，我是阿弧。你来做实验，我陪你读懂结果。';stateText.textContent='';
   introTimers.push(setTimeout(()=>{introStep=1;introLine.textContent='这一关：'+goal;},2450),setTimeout(()=>finishIntro(),6550));
  }
  skip.onclick=()=>finishIntro();
 
- const compact=matchMedia('(max-width: 759px), (max-width: 979px) and (pointer: coarse) and (not (any-pointer: fine))');
+
  let currentStage=0,sparkUntil=0,timer=0;
  function layoutAvatar(){
   if(tray.hidden||introActive)return;
-  const l=document.querySelector('#field-guide-next'),r=document.querySelector('#fg-evidence');
-  if(compact.matches){avatar.dataset.placement='mobile';avatar.style.removeProperty('--ft-avatar-right');avatar.style.top='';avatar.style.bottom='';return;}
-  const R=r?.getBoundingClientRect(),L=l?.getBoundingClientRect();
-  if(L&&innerHeight-L.bottom>=154){avatar.dataset.placement='side';avatar.style.setProperty('--ft-avatar-right',Math.round(innerWidth-(L.left+L.right)/2)+'px');avatar.style.bottom='20px';avatar.style.top='';}
-  else{avatar.dataset.placement='corner';avatar.style.removeProperty('--ft-avatar-right');avatar.style.bottom='';avatar.style.top='';}
+  const box=tray.getBoundingClientRect();
+  avatar.dataset.placement='dock';
+  avatar.style.left=Math.round(box.left+2)+'px';
+  avatar.style.top=Math.round(box.top+1)+'px';
  }
  function mood(){
   if(introActive)return;
@@ -3904,6 +3989,24 @@ function createFieldTutor({ask, hint, state, choose}){
  addEventListener('resize',layoutAvatar,{passive:true});addEventListener('field:guide-layout',layoutAvatar);
 
  let chapter=-1,lesson=0,question='',feedback='',pending=false,generation=0,intro=false,lastActionKey='';
+ let waitSince=0,nudged=false,latestTask=null,lastProgress='';
+ const now=()=>performance.now();
+ const waitMs=[24000,20000,28000,23000,27000,Infinity,29000,35000,Infinity];
+ // Allows deterministic QA via a browser fake clock. Never persists or transmits reminder state.
+ function activity(){waitSince=now();}
+ function progress(sig){if(lastProgress!==sig){lastProgress=sig;activity();}}
+ function remind(){
+  if(!latestTask||tray.hidden||content.hidden||document.hidden||introActive||pending||state()?.working||nudged||now()-waitSince<waitMs[currentStage])return;
+  nudged=true;say(latestTask.nudge);
+ }
+ let rhythm=null;
+ function watch(visible){
+  clearInterval(rhythm);rhythm=null;activity();
+  if(visible)rhythm=setInterval(remind,1000);
+ }
+ document.addEventListener('visibilitychange',activity);
+ form.addEventListener('input',activity);
+ 
  function scroll(){requestAnimationFrame(()=>{
   const shown=[...log.querySelectorAll('.ft-message:not([hidden]):not(.ft-leaving)')];
   if(shown.length>1&&log.scrollHeight>log.clientHeight+3){
@@ -3936,22 +4039,23 @@ function createFieldTutor({ask, hint, state, choose}){
   tray.dataset.engine=s?.ready?'model':'script';mood();
  }
  function begin(n,title){
-  generation++;pending=false;tray.classList.remove('ft-busy');form.querySelector('button').disabled=false;
+  generation++;pending=false;nudged=false;latestTask=null;lastProgress='';activity();tray.classList.remove('ft-busy');form.querySelector('button').disabled=false;
   chapter=n;lesson++;question='';feedback='';lastActionKey='';log.replaceChildren();actions.replaceChildren();input.value='';
   say(intro?'这一关是「'+title+'」。先别急着算，我们从一个预测开始。':'嗨，我是阿弧，FIELD 的实验助教。你来拖探针、记数据，我来提问。先从「'+title+'」开始。');
   intro=true;currentStage=0;status();spark();
  }
  function setButtons(q){
-  const key=q.stage+':'+q.options.join('|');
+  const key=q.stage+':'+(q.action||'');
   if(key===lastActionKey)return;lastActionKey=key;actions.replaceChildren();
-  for(const [i,label] of q.options.entries()){
-   const b=document.createElement('button');b.type='button';b.textContent=label;
-   b.addEventListener('click',()=>choose(q.stage,i));actions.append(b);
-  }
+  if(!q.action)return;
+  const b=document.createElement('button');b.type='button';b.className='ft-go';b.setAttribute('aria-label',q.action);
+  const text=document.createElement('span');text.textContent=q.action;
+  b.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5m-4 4 4-4 4 4"/></svg>';
+  b.prepend(text);b.addEventListener('click',()=>{activity();focusTask(q.stage);});actions.append(b);
  }
  function update(q){
   if(q.chapter!==chapter)begin(q.chapter,q.title);
-  const old=currentStage;currentStage=q.stage;
+  const old=currentStage;currentStage=q.stage;latestTask=q;if(old!==currentStage){nudged=false;activity();}
   if(currentStage===8&&old!==8)spark();else mood();
   setButtons(q);
   const next=[];
@@ -3960,11 +4064,11 @@ function createFieldTutor({ask, hint, state, choose}){
   if(next.length)say(next.join('\n'));
  }
  function follow(text){say(text);}
- function select(text){if(introActive)finishIntro();say(text,true);}
- function visible(x){tray.hidden=!x;avatar.hidden=!x;if(!x){finishIntro(false);generation++;pending=false;tray.classList.remove('ft-busy');form.querySelector('button').disabled=false;for(const e of log.querySelectorAll('.ft-thinking'))e.remove();}else{status();requestAnimationFrame(layoutAvatar);}}
- fold.onclick=()=>{const show=content.hidden;content.hidden=!show;tray.dataset.collapsed=String(!show);fold.setAttribute('aria-expanded',String(show));fold.textContent=show?'收起':'展开';dispatchEvent(new Event('field:guide-layout'));if(show)scroll();};
+ function select(text){activity();if(introActive)finishIntro();say(text,true);}
+ function visible(x){tray.hidden=!x;avatar.hidden=!x;watch(x);if(!x){finishIntro(false);generation++;pending=false;tray.classList.remove('ft-busy');form.querySelector('button').disabled=false;for(const e of log.querySelectorAll('.ft-thinking'))e.remove();}else{status();requestAnimationFrame(layoutAvatar);}}
+ fold.onclick=()=>{const show=content.hidden;content.hidden=!show;tray.dataset.collapsed=String(!show);activity();fold.setAttribute('aria-expanded',String(show));fold.textContent=show?'收起':'展开';dispatchEvent(new Event('field:guide-layout'));if(show)scroll();};
  form.onsubmit=async ev=>{
-  ev.preventDefault();const text=input.value.trim();if(!text||pending)return;if(introActive)finishIntro();
+  ev.preventDefault();const text=input.value.trim();if(!text||pending)return;if(introActive)finishIntro();activity();
   input.value='';say(text,true);
   const selected=state()?.ready?'model':'script',fallback=hint(text),stamp=++generation,step=lesson;
   if(selected==='script'){say(fallback);return;}
@@ -3980,7 +4084,7 @@ function createFieldTutor({ask, hint, state, choose}){
   const watch=new ResizeObserver(()=>{layoutAvatar();dispatchEvent(new Event('field:guide-layout'));});watch.observe(tray);
   for(const id of ['field-guide-next','fg-evidence']){const node=document.getElementById(id);if(node)watch.observe(node);}
  }
- return {begin,update,follow,select,visible,status,entrance};
+ return {begin,update,follow,select,visible,status,entrance,activity,progress};
 }
 
 /* Guided FIELD: measured evidence, audited teaching routes, and local formative review. */
@@ -3997,6 +4101,18 @@ function createFieldTutor({ask, hint, state, choose}){
  const unlocked=()=>{const i=chapters.findIndex((_,n)=>!results[n]?.passed);return i<0?chapters.length-1:i};
  const label=(v)=>f(v,c.scale==='°'?0:2)+c.scale;
  const optionButtons=(arr,kind)=>arr.map((text,i)=>'<button type="button" data-'+kind+'="'+i+'">'+text+'</button>').join('');
+ const taskActions=['去选答案','去记录 A','看一下微调','去选答案','去选原因','', '看一下微调','去填实测证据',''];
+ const taskNudges=[
+  ()=> '还没想好也没关系。先在上面的选项里留一个猜想，测完再回来看看。',
+  ()=> '第一组还没记。看看实时读数，准备好了就点「记录读数」。',
+  ()=> '要我给个提示吗？把控制点拖到场景标记附近，拖不准也可以用微调。',
+  ()=> 'A 和 B 已经记下来了。先看谁大、谁小，或符号有没有变，再选。',
+  ()=> '慢慢来。回想两次测量里，哪项条件是你唯一动过的？',
+  ()=> '',
+  ()=> '加试还差一次实测。先看场景里的目标标记，再拖动控制点。',
+  ()=> '还差最后一小步。先把 C 的实测数字填进去，再和对照组比。',
+  ()=> ''
+ ];
  const checkpoints=['预测','对照','实测','判读','解释','再测','作证'];
  const moving=()=>stage===2||stage===6;
  const target=()=>stage===6?route?.target:c.b;
@@ -4046,6 +4162,7 @@ function createFieldTutor({ask, hint, state, choose}){
   el('live-e').textContent=m?f(m.value):'—';
   const cue=!m?(deviation?deviation+' 可撤销或重来本关。':'探针这次没有可用读数。试着离开源电荷或沿标记方向调整。'):stage===1&&!validBaseline(m)?'先回到 '+label(c.a)+'，再记录。':moving()&&Math.abs(m.position-target())>c.tol?(m.position<target()?'继续调大，目标是 '+label(target())+'。':'调小一点，目标是 '+label(target())+'。'):'';
   if(el('cue').textContent!==cue)el('cue').textContent=cue;
+  if(moving()&&m)tutor?.progress(stage+':'+f(m.position,2));
   el('capture').disabled=!validBaseline(m);
   el('move').disabled=signature(api().listObjects())!==original;
   if(document.activeElement!==el('move')&&m)el('move').value=String(m.position);
@@ -4089,7 +4206,7 @@ function createFieldTutor({ask, hint, state, choose}){
   el('next').hidden=stage!==8||chapter===chapters.length-1;el('report').hidden=stage!==8;
   drawReview();
   drawPlot([baseline,achieved,extraReading]);
-  tutor?.update({chapter,title:c.title,stage,prompt:el('prompt').textContent,feedback:message,options:stage===4?c.reasons:[0,3].includes(stage)?c.options:[]});
+  tutor?.update({chapter,title:c.title,stage,prompt:el('prompt').textContent,feedback:message,action:taskActions[stage],nudge:taskNudges[stage]()});
   el('restart').hidden=false;
  }
  function setScene(){
@@ -4187,7 +4304,7 @@ function createFieldTutor({ask, hint, state, choose}){
   catch{startRoute(null,nonce);}
  }
  function submitEvidence(e){
-  e.preventDefault();if(stage!==7||!extraReading)return;
+  e.preventDefault();tutor?.activity();if(stage!==7||!extraReading)return;
   const validation=adaptive.evidence(el('evidence-number').value,extraReading);
   if(!validation.ok){message=validation.reason==='number'?'请输入记录 C 的数字，可以带负号，不要写单位。':'这个数字不是记录 C 的读数。检查你是否抄成 A、B，或者漏了负号。';localStats.evidenceRetries++;render();return;}
   const rel=adaptive.compare(route,baseline,achieved,extraReading), selected=el('relation').value;
@@ -4241,8 +4358,8 @@ function createFieldTutor({ask, hint, state, choose}){
   svg.innerHTML='<path class="fg-zero" d="M14 '+y(0)+'H246"/><path class="fg-trace" d="'+line+'"/>'+points.map((p,i)=>p?'<circle cx="'+x[i]+'" cy="'+y(p.value)+'" r="4"/><text x="'+x[i]+'" y="127">'+'ABC'[i]+'</text>':'').join('');
  }
  function setup(){
-  panel=document.createElement('aside');panel.id='field-guide-next';panel.hidden=true;panel.setAttribute('aria-label','点电荷实验引导');
-  panel.innerHTML='<header><small id="fg-step"></small><div class="fg-row" style="margin:0"><button type="button" id="fg-fold" aria-expanded="true">收起</button><button type="button" id="fg-exit">退出引导</button></div></header><div class="fg-body"><label class="fg-chapter-select">章节 <select id="fg-chapters" aria-label="选择已解锁章节"></select></label><p id="fg-chapter-title"></p><ol id="fg-road" aria-label="本关进度"></ol><h2 id="fg-title"></h2><p id="fg-prompt"></p><p id="fg-cue"></p><p id="fg-branch"></p><p id="fg-branch-focus"></p><form id="fg-write-evidence" hidden><label>记录 C 数值 <input id="fg-evidence-number" placeholder="含正负号，不写单位" inputmode="decimal" required></label><label>比较记录 C 和 <span id="fg-relation-ref">A</span><select id="fg-relation" required><option value="">选出实测关系</option><option value="greater">C 较大</option><option value="equal">两组接近</option><option value="less">C 较小</option></select></label><label>我依据哪组数据、看到了什么 <textarea id="fg-evidence-why" maxlength="200" rows="3" required></textarea></label><button data-main type="submit">核对证据</button></form><div class="fg-control" id="fg-controls" hidden><label id="fg-control-label" for="fg-move">调整量</label><input id="fg-move" type="range" min="0.6" max="2.6" step=".02" value="1"><output class="fg-number" id="fg-position" for="fg-move"></output></div><div class="fg-row" id="fg-quiz" hidden aria-label="选择现象"></div><div id="fg-reason" class="fg-reasons" hidden aria-label="选择原因"></div><div class="fg-row"><button type="button" id="fg-capture" data-main>记录读数</button><button type="button" id="fg-hint">提示</button><button type="button" id="fg-use-rules" hidden>用规则继续</button><button type="button" id="fg-restart" hidden>重来本关</button><button type="button" id="fg-next" data-main hidden>进入下一章</button><button type="button" id="fg-report" hidden>导出学习记录</button></div><p id="fg-feedback" role="status"></p><p class="fg-help" id="fg-help"></p></div>';
+  panel=document.createElement('aside');panel.id='field-guide-next';panel.hidden=true;panel.setAttribute('aria-label','阿弧发布的实验任务');
+  panel.innerHTML='<header><small id="fg-step"></small><div class="fg-row" style="margin:0"><button type="button" id="fg-fold" aria-expanded="true">收起</button><button type="button" id="fg-exit">退出引导</button></div></header><div class="fg-body"><label class="fg-chapter-select">章节 <select id="fg-chapters" aria-label="选择已解锁章节"></select></label><p id="fg-chapter-title"></p><ol id="fg-road" aria-label="本关进度"></ol><div class="fg-task-meta"><span class="fg-task-label">阿弧的任务</span><button id="fg-repeat" class="fg-repeat" type="button">重听这步</button></div><h2 id="fg-title"></h2><p id="fg-prompt" class="fg-sr"></p><p id="fg-cue"></p><p id="fg-branch"></p><p id="fg-branch-focus"></p><form id="fg-write-evidence" hidden><label>记录 C 数值 <input id="fg-evidence-number" placeholder="含正负号，不写单位" inputmode="decimal" required></label><label>比较记录 C 和 <span id="fg-relation-ref">A</span><select id="fg-relation" required><option value="">选出实测关系</option><option value="greater">C 较大</option><option value="equal">两组接近</option><option value="less">C 较小</option></select></label><label>我依据哪组数据、看到了什么 <textarea id="fg-evidence-why" maxlength="200" rows="3" required></textarea></label><button data-main type="submit">核对证据</button></form><div class="fg-control" id="fg-controls" hidden><label id="fg-control-label" for="fg-move">调整量</label><input id="fg-move" type="range" min="0.6" max="2.6" step=".02" value="1"><output class="fg-number" id="fg-position" for="fg-move"></output></div><div class="fg-row" id="fg-quiz" hidden aria-label="选择现象"></div><div id="fg-reason" class="fg-reasons" hidden aria-label="选择原因"></div><div class="fg-row"><button type="button" id="fg-capture" data-main>记录读数</button><button type="button" id="fg-hint">提示</button><button type="button" id="fg-use-rules" hidden>用规则继续</button><button type="button" id="fg-restart" hidden>重来本关</button><button type="button" id="fg-next" data-main hidden>进入下一章</button><button type="button" id="fg-report" hidden>导出学习记录</button></div><p id="fg-feedback" role="status"></p><p class="fg-help" id="fg-help"></p></div>';
   document.body.append(panel);
   const evidence=document.createElement('aside');
   evidence.id='fg-evidence';evidence.hidden=true;evidence.setAttribute('aria-label','实验记录');
@@ -4253,7 +4370,13 @@ function createFieldTutor({ask, hint, state, choose}){
    state:()=>window.FIELD_MODEL?.getState(),
    hint:q=>tutorHints(q)[0],
    ask:q=>window.FIELD_MODEL.coach(q,context(),tutorHints(q)),
-   choose:(at,i)=>{if(stage===at)el(stage===4?'reason':'quiz').querySelectorAll('button')[i]?.click();}
+   focusTask:at=>{
+    if(stage!==at)return;
+    if(panel.dataset.compact==='true')el('fold').click();
+    const control=stage===4?el('reason').querySelector('button'):[0,3].includes(stage)?el('quiz').querySelector('button'):stage===1?el('capture'):stage===7?el('evidence-number'):el('move');
+    if(control&&!control.disabled){control.focus({preventScroll:true});control.scrollIntoView({block:'nearest'});}
+    panel.classList.remove('fg-attention');void panel.offsetWidth;panel.classList.add('fg-attention');
+   }
   });
   sceneHandle=createFieldLessonHandle({
    get:()=>{if(!moving()||panel.hidden||!guideViewport)return null;const target=api().listObjects().find(o=>o.id===targetId);return target?{lesson:lesson(),value:c.value(target),rect:guideViewport}:null;},change:moveModel
@@ -4261,7 +4384,7 @@ function createFieldTutor({ask, hint, state, choose}){
 
   if(typeof ResizeObserver==='function')new ResizeObserver(()=>dispatchEvent(new Event('field:guide-layout'))).observe(panel);
 
-  el('capture').onclick=()=>{const a=reading();if(stage!==1||!validBaseline(a))return;baseline=a;stage=2;message='记录好了。现在只改一个量：'+c.axisLabel+'。';el('help').textContent='';render();sync();el('move').focus()};
+  el('capture').onclick=()=>{tutor?.activity();const a=reading();if(stage!==1||!validBaseline(a))return;baseline=a;stage=2;message='记录好了。现在只改一个量：'+c.axisLabel+'。';el('help').textContent='';render();sync();el('move').focus()};
   el('move').oninput=()=>moveModel(Number(el('move').value));
   el('quiz').onclick=e=>{
    const b=e.target.closest('button[data-ratio]');if(!b||![0,3].includes(stage))return;
@@ -4280,9 +4403,10 @@ function createFieldTutor({ask, hint, state, choose}){
    }
    void plan();
   };
-  el('hint').onclick=()=>{el('help').textContent=['先猜，不用马上答对。等实测完再推翻或验证。','记录右侧当前 '+c.metric+'；第一组调整量是 '+label(c.a)+'。',c.move,'把第二组读数和第一组对照，注意大小和正负号。',c.explain,'可以继续等老师选题，也可以用规则继续。',route?.question,'记录 C 是你刚测的，核对单位和负号。',c.next][stage]};
+  el('repeat').onclick=()=>{tutor?.activity();tutor?.follow(el('prompt').textContent);};
+  el('hint').onclick=()=>{tutor?.activity();const tip=['先猜，不用马上答对。等实测完再推翻或验证。','记录右侧当前 '+c.metric+'；第一组调整量是 '+label(c.a)+'。',c.move,'把第二组读数和第一组对照，注意大小和正负号。',c.explain,'可以继续等老师选题，也可以用规则继续。',route?.question,'记录 C 是你刚测的，核对单位和负号。',c.next][stage];tutor?.follow(tip);};
   window.FIELD_MODEL?.bind(el('model-progress'));
-  el('write-evidence').onsubmit=submitEvidence;el('use-rules').onclick=()=>startRoute(null);
+  el('write-evidence').addEventListener('input',()=>tutor?.activity());el('write-evidence').onsubmit=submitEvidence;el('use-rules').onclick=()=>startRoute(null);
   el('restart').onclick=reset;el('exit').onclick=()=>stop(true);el('next').onclick=()=>jump(chapter+1);el('report').onclick=downloadReport;el('chapters').onchange=e=>jump(Number(e.target.value));
   el('fold').onclick=()=>{const open=el('fold').getAttribute('aria-expanded')==='true';panel.dataset.compact=String(open);el('fold').setAttribute('aria-expanded',String(!open));el('fold').textContent=open?'展开引导':'收起'};
  }
