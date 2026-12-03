@@ -3763,7 +3763,7 @@ function createFieldIntelligentCore(T,template){
 (()=>{'use strict';
  const host={scene,camera,renderer,root,groups,homes,charts,reduced};
  const inWorkspace=()=>document.body.classList.contains('ws-active');
- const ui=document.createElement('section');ui.id='field-mode-root';ui.setAttribute('aria-label','模式选择');ui.innerHTML='<h1 id="field-mode-title">选择你的探索方式</h1><nav id="field-mode-nav" aria-label="探索模式"><button data-mode="guided" aria-current="true"><span class="mode-name">AI 引导模式</span><span class="mode-en" lang="en">Guided Learning</span></button><button data-mode="free" aria-current="false"><span class="mode-name">自由实验模式</span><span class="mode-en" lang="en">Free Exploration</span></button></nav><p id="field-mode-copy">由观察出发，在引导中完成实验与理解。</p><section id="field-guided-stage" hidden><h2>让好奇，成为线索。</h2><p>先建立观察与测量的方法，再在同一个实验场中逐步探索。</p><ol><li>新手指导</li><li>知识教学</li><li>实验实践</li><li>学习评价</li></ol><p class="model-gate">教学入口已就位。本地模型的物理回答尚未通过验收，正式 AI 教学暂未启用。</p></section>';document.body.append(ui);
+ const ui=document.createElement('section');ui.id='field-mode-root';ui.setAttribute('aria-label','模式选择');ui.innerHTML='<h1 id="field-mode-title">选择你的探索方式</h1><nav id="field-mode-nav" aria-label="探索模式"><button data-mode="guided" aria-current="true"><span class="mode-name">实验闯关</span><span class="mode-en" lang="en">Lab Challenges</span></button><button data-mode="free" aria-current="false"><span class="mode-name">场域工作台</span><span class="mode-en" lang="en">Field Workbench</span></button></nav><p id="field-mode-copy">从猜想到实测，一关一关验证。</p><section id="field-guided-stage" hidden><h2>让好奇，成为线索。</h2><p>先建立观察与测量的方法，再在同一个实验场中逐步探索。</p><ol><li>新手指导</li><li>知识教学</li><li>实验实践</li><li>学习评价</li></ol><p class="model-gate">正在进入实验闯关…</p></section>';document.body.append(ui);
  const back=document.createElement('button');back.id='field-level-back';back.textContent='返回模式选择';back.hidden=true;document.body.append(back);
  const $mode=id=>document.getElementById(id),stage=new T.Group();stage.name='FIELD two-level atlas';host.scene.add(stage);
  const life=new T.Group(),freeRing=new T.Group();stage.add(life,freeRing);const centers=[new T.Vector3(0,0,0),new T.Vector3(8,.6,-6)];
@@ -3773,7 +3773,7 @@ function createFieldIntelligentCore(T,template){
  const intelligentCore=createFieldIntelligentCore(T,template),core=intelligentCore.points;life.add(intelligentCore.group);
  let level='splash',target=0,travelMode=0,velocityMode=0,progress=0,start=0,clock=0,last=performance.now(),hoverMode=-1,hoverIcon=-1,hoverAmount=0,pending=null,gesture=null,pointerPosition=null,converge=0,frameCount=0;
  const raycaster=new T.Raycaster(),plane=new T.Plane(),cursor=new T.Vector3(99,99,99),previousHook=host.scene.onBeforeRender,look=new T.Vector3(),cameraMVP=new T.Matrix4();
- const descriptions=['由观察出发，在引导中完成实验与理解。','进入原有实验图谱，自由构建、测量与验证。'];
+ const descriptions=['从猜想到实测，一关一关验证。','摆电荷、放探针，自己设计实验。'];
  function publish(){document.body.dataset.fieldLevel=level;dispatchEvent(new CustomEvent('field:mode-change',{detail:{level,mode:target===0?'guided':'free'}}));back.hidden=['splash','entering-modes'].includes(level);back.textContent=level==='modes'?'返回首页':'返回模式选择';}
  function enterModes(){if(level!=='splash')return;level='entering-modes';start=performance.now();progress=0;ui.hidden=false;ui.dataset.shifting='true';setScreen(null);publish()}
  function splash(){window.FIELD_WORKSTATION.home();window.FIELDAtlas.home();delete document.body.dataset.fieldSkipDial;level='splash';stage.visible=false;ui.hidden=true;host.root.visible=true;pending=null;publish()}
