@@ -602,6 +602,93 @@ body[data-field-guided-lesson=true] #ws-ui:not(.mobile) #ws-viewbar{left:calc(va
 @media(max-width:759px),(max-width:979px) and (pointer:coarse) and (not (any-pointer:fine)) and (not (any-hover:hover)){
  #field-guide-next:is([data-stage="2"],[data-stage="6"]) #fg-now-lead{display:none}
 }
+
+/* Desktop: character in the left-hand pocket, conversation aligned with the scene. */
+@media(min-width:1000px) and (min-height:690px){
+ body[data-field-guided-lesson=true]{--field-left:clamp(258px,24vw,370px)}
+ #field-tutor{transform:none;left:calc(var(--fg-rail-left) + var(--field-left) + 15px);right:calc(var(--fg-evidence-width) + 34px);width:auto;bottom:22px}
+ #field-tutor-content{margin-left:0}
+ #field-tutor .ft-head{height:20px;min-height:20px}
+ #field-tutor[data-collapsed=true] .ft-head{height:24px}
+ #field-tutor .ft-log{height:clamp(90px,13.6dvh,145px);padding-inline:1px;gap:8px}
+ #field-tutor .ft-message{max-width:min(91%,64ch);font-size:clamp(15px,1.06vw,18px);padding:9px 14px 10px}
+ #field-tutor .ft-student{max-width:75%}
+ #field-tutor .ft-actions{padding-inline:1px}
+ #field-tutor .ft-form{padding:4px 5px 4px 12px;margin-top:4px}
+ #field-tutor .ft-form .ft-send{width:42px;height:42px}
+ #field-tutor .ft-leaving{left:1px}
+ #field-tutor .ft-student.ft-leaving{right:1px}
+ #field-guide-next{max-height:calc(100dvh - 305px)}
+ #field-ahu-avatar[data-placement=rail]{width:min(calc(var(--field-left) - 22px),230px);gap:3px;transform:translateX(-50%)}
+ #field-ahu-avatar[data-placement=rail] .ft-face{width:var(--ahu-rail-face,151px);height:auto;aspect-ratio:1}
+ #field-ahu-avatar[data-placement=rail] strong{font-size:20px}
+ #field-ahu-avatar[data-placement=rail] p{font-size:11px}
+ #field-ahu-avatar[data-placement=rail]::before{content:"";position:absolute;z-index:-1;inset:-8px -18px 0;background:radial-gradient(ellipse at 50% 50%,#2d777838,transparent 66%)}
+}
+@media(min-width:1200px) and (min-height:768px){
+ #field-guide-next{max-height:calc(100dvh - 398px)}
+ .fg-side-note{width:var(--fg-note-width)}
+}
+#field-guide-next #fg-question-copy{margin:5px 0 6px;font-size:clamp(13px,1.05vw,16px);line-height:1.57;color:#e2f4f5;text-wrap:pretty}
+#field-guide-next[data-question=true] .fg-task-meta .fg-task-label{color:#d1fff4}
+#field-guide-next[data-question=true] :is(#fg-quiz,#fg-reason) button{font-size:clamp(13px,1.07vw,16px);min-height:39px;background:#1a2a32;border-color:#48616d}
+#field-guide-next[data-question=true] :is(#fg-quiz,#fg-reason) button:is(:hover,:focus-visible){background:#233b41;border-color:#a8ded8}
+#field-guide-next[data-question=true] .fg-task-meta{border-top:1px solid #416068;padding-top:7px}
+@media(min-width:1000px) and (min-height:690px){
+ #field-guide-next[data-question=true]{border-left:3px solid #91ded2}
+ #field-guide-next[data-question=true] h2{font-size:clamp(25px,2.1vw,33px)}
+ #field-guide-next[data-question=true] :is(#fg-quiz,#fg-reason) button{min-height:43px;padding-inline:12px}
+}
+@media(max-height:690px),(max-width:759px),(max-width:979px) and (pointer:coarse) and (not (any-pointer:fine)) and (not (any-hover:hover)){
+ #field-guide-next[data-question=true] .fg-task-meta{padding-top:4px}
+ #field-guide-next[data-question=true] :is(#fg-quiz,#fg-reason) button{min-height:36px}
+}
+
+/* The question belongs to Ahu's turn, not to the permanent chrome. */
+#field-guide-next[data-question=true][data-presented=false] .fg-body{visibility:hidden;pointer-events:none}
+#field-guide-next[data-question=true][data-presented=true] .fg-body{animation:fg-question-arrival .34s cubic-bezier(.23,.92,.36,1.18) both;transform-origin:24px 0}
+@keyframes fg-question-arrival{from{opacity:0;transform:translate(-6px,8px) scale(.975)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#field-guide-next[data-question=true][data-presented=true] .fg-body{animation:none}}
+@media(min-width:1000px) and (min-height:690px){
+ #field-guide-next{background:#0e181e}
+ #field-guide-next[data-question=true]{border:1px solid #51747c;border-left:3px solid #a0e7d9;border-radius:7px 14px 14px 14px;background:#112129}
+ #field-guide-next[data-question=true][data-presented=false],#field-guide-next[data-compact=true]{background:transparent;border-color:transparent}
+ #field-guide-next[data-question=true] .fg-task-meta{border-top:0;margin:0 0 5px;padding:0}
+ #field-guide-next[data-question=true] #fg-question-copy{font-size:clamp(16px,1.32vw,21px);line-height:1.48;font-weight:620;margin:10px 0 7px;color:#ecfcfb}
+ #field-guide-next .fg-body{padding:16px}
+ #fg-right-stack{position:fixed;top:77px;right:16px;width:var(--fg-evidence-width);bottom:96px;display:flex;flex-direction:column;gap:12px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ #field-guide-next #fg-right-stack #fg-evidence{position:static;flex:0 0 auto;width:auto;max-height:42dvh;box-shadow:none}
+ #field-guide-next #fg-journey{margin-left:0;padding:10px 11px;color:#bfd1d6;background:#101b21;border:1px solid #31454f;border-radius:6px}
+ #fg-journey h3{font-size:15px;color:#e6f7f4;margin:0 0 6px}
+ #field-guide-next #fg-journey header{border:0;background:none;padding:0;margin-bottom:7px;gap:4px}
+ #field-guide-next #fg-journey header button{font-size:10px;min-height:23px;padding:2px 5px}
+ #field-guide-next #fg-journey .fg-chapter-select{font-size:11px}
+ #field-guide-next #fg-journey #fg-road{display:grid;gap:2px;margin-top:7px}
+ #fg-journey #fg-road li{position:relative;display:flex;flex-direction:row;align-items:center;gap:9px;text-align:left;border:0;margin:0;border-radius:3px;padding:3px 7px;color:#9fb2b9;font-size:12px;min-height:26px}
+ #fg-journey #fg-road li span{width:20px;flex:none;text-align:center}
+ #fg-journey #fg-road li[data-step=done]{color:#a3cfcb}
+ #fg-journey #fg-road li[data-step=current]{color:#e3fff7;box-shadow:inset 2px 0 #9ce1d4;background:#22383f;font-weight:640}
+}
+@media(min-width:1000px) and (max-width:1199px) and (min-height:690px){#fg-right-stack{bottom:22px}}
+
+/* A single next action earns the highest contrast; secondary controls stay quiet. */
+#field-guide-next[data-question=true] :is(#fg-quiz,#fg-reason) button{min-height:41px;font-weight:600}
+#field-guide-next button[data-main]{min-height:44px;font-size:15px;font-weight:720;background:#b4e5e2;color:#0d252b;border-color:#b4e5e2}
+#field-guide-next #fg-capture:not([hidden]),#field-guide-next #fg-next:not([hidden]),#field-guide-next #fg-write-evidence button[data-main]{width:100%;justify-self:stretch}
+#field-guide-next :is(#fg-hint,#fg-restart,#fg-report):not(:focus-visible):not(:hover){background:#142129;color:#b3c9d1;border-color:#3b5160}
+#field-guide-next #fg-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 9px;background:#192e36;border:1px solid #44636d;border-radius:5px;padding:5px 9px}
+#field-guide-next #fg-controls label{font-size:12px;font-weight:620}
+#field-guide-next #fg-controls #fg-move{grid-column:1/-1;grid-row:2;width:100%}
+#field-guide-next #fg-controls .fg-number{grid-column:2;grid-row:1;text-align:right}
+#fg-scene-handle{background:#163b47;border-color:#b1efe7;box-shadow:0 0 0 5px #9de8e62b}
+#fg-scene-handle:not([data-drag=true]){animation:fg-grab-cue .65s ease-out 2}
+@keyframes fg-grab-cue{0%,100%{box-shadow:0 0 0 5px #9de8e62b}50%{box-shadow:0 0 0 9px #9de8e646}}
+@media(min-width:1000px) and (min-height:690px){
+ #field-guide-next[data-question=true] :is(#fg-quiz,#fg-reason) button{min-height:48px}
+ #field-guide-next[data-question=true][data-presented=false]{pointer-events:none}
+ #field-guide-next[data-question=true][data-presented=false] :is(#fg-right-stack,#fg-side-companions){pointer-events:auto}
+}
+@media(prefers-reduced-motion:reduce){#fg-scene-handle:not([data-drag=true]){animation:none}}
 </style></head>
 <body>
 <div id="particle-stage"><iframe id="particle" title="已封存的三维薄膜视觉模块" tabindex="-1"></iframe></div>
@@ -4053,7 +4140,7 @@ const FIELD_CPU=(()=>{
 })();
 
 /* One character, one conversation. The model is a reply strategy, not a second speaker. */
-function createFieldTutor({ask, hint, state, focusTask}){
+function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
  const tray=document.createElement('aside');
  tray.id='field-tutor';tray.hidden=true;tray.setAttribute('aria-label','阿弧实验对话');
  tray.innerHTML=`<header class="ft-head"><div class="ft-id">
@@ -4102,13 +4189,14 @@ function createFieldTutor({ask, hint, state, focusTask}){
  const skip=document.createElement('button');skip.type='button';skip.textContent='跳过开场';skip.className='ft-skip';skip.hidden=true;
  avatar.append(introLine,skip);
  const goals=['改变探针距离，比较两次场强读数，找出距离和场强的关系。','测量偶极子附近的场强和电势，看看这两个量会不会一起变成零。','把探针沿圆环的轴线移动，比较近处和远处的场强。','转动通量面，观察它的朝向怎样影响电通量。','改变高斯面的尺寸，对照是否包住电荷时的净通量。','改变探针到线电荷的距离，用实测找出场强的衰减规律。','沿着电势地形走一遍，找出正、负与零电势出现的位置。'];
- let introActive=false,introStep=0,introTimers=[],goal='';
+ let introActive=false,introStep=0,introTimers=[],goal='',queuedQuestion=null;
  function finishIntro(animate=true){
   if(!introActive)return;
   const before=avatar.querySelector('.ft-face');
   const from=before.getBoundingClientRect();introTimers.forEach(clearTimeout);introTimers=[];introActive=false;
   introLine.hidden=true;skip.hidden=true;layoutAvatar();mood();
   const to=before.getBoundingClientRect();
+  if(queuedQuestion){const q=queuedQuestion;queuedQuestion=null;if(!tray.hidden){say(q.text);setButtons(q);onQuestion?.(q.stage);}}
   if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&from.width&&to.width){
    const dx=from.left+from.width/2-to.left-to.width/2,dy=from.top+from.height/2-to.top-to.height/2;
    before.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+from.width/to.width+') rotate(8deg)'},{transform:'translate(0,0) scale(1) rotate(0)'}],{duration:630,easing:'cubic-bezier(.22,.72,.17,1)'});
@@ -4133,6 +4221,18 @@ function createFieldTutor({ask, hint, state, focusTask}){
  function layoutAvatar(){
   if(tray.hidden||introActive)return;
   const box=tray.getBoundingClientRect();
+  const rail=document.getElementById('field-guide-next');
+  if(rail&&!rail.hidden&&matchMedia('(min-width:1000px) and (min-height:690px)').matches){
+   const a=rail.getBoundingClientRect(),note=rail.querySelector('.fg-side-left');
+   avatar.dataset.placement='rail';
+   const end=note?.getClientRects().length?note.getBoundingClientRect().top-12:innerHeight-23;
+   const start=Math.max(a.bottom+10,box.top-118);
+   const face=Math.max(72,Math.min(172,innerWidth*.12,end-start-41));
+   avatar.style.setProperty('--ahu-rail-face',face+'px');
+   avatar.style.left=Math.round(a.left+a.width/2)+'px';
+   avatar.style.top=Math.round(start+Math.max(0,(end-start-face-39)/2))+'px';
+   return;
+  }
   avatar.dataset.placement='dock';
   avatar.style.left=Math.round(box.left+2)+'px';
   avatar.style.top=Math.round(box.top+1)+'px';
@@ -4203,6 +4303,7 @@ function createFieldTutor({ask, hint, state, focusTask}){
  function begin(n,title){
   generation++;pending=false;nudged=false;latestTask=null;lastProgress='';activity();tray.classList.remove('ft-busy');form.querySelector('button').disabled=false;
   chapter=n;lesson++;question='';feedback='';lastActionKey='';log.replaceChildren();actions.replaceChildren();input.value='';
+  queuedQuestion=null;
   say(intro?'这一关是「'+title+'」。先别急着算，我们从一个预测开始。':'嗨，我是阿弧，FIELD 的实验助教。你来拖探针、记数据，我来提问。先从「'+title+'」开始。');
   intro=true;currentStage=0;status();spark();
  }
@@ -4219,11 +4320,16 @@ function createFieldTutor({ask, hint, state, focusTask}){
   if(q.chapter!==chapter)begin(q.chapter,q.title);
   const old=currentStage;currentStage=q.stage;latestTask=q;if(old!==currentStage){nudged=false;activity();}
   if(currentStage===8&&old!==8)spark();else mood();
-  setButtons(q);
+  const isQuestion=[0,3,4].includes(q.stage);
+  if(!introActive||!isQuestion)setButtons(q);
   const next=[];
   if(q.feedback&&q.feedback!==feedback){feedback=q.feedback;next.push(feedback);}
   if(q.prompt&&q.prompt!==question){question=q.prompt;if(!feedback.includes(question))next.push(question);}
-  if(next.length)say(next.join('\n'));
+  if(next.length){
+   const text=next.join('\n');
+   if(introActive&&isQuestion)queuedQuestion={text,stage:q.stage,action:q.action};
+   else{say(text);if(isQuestion)onQuestion?.(q.stage);}
+  }
  }
  function follow(text){say(text);}
  function select(text){activity();if(introActive)finishIntro();say(text,true);}
@@ -4344,6 +4450,16 @@ function createFieldTutor({ask, hint, state, focusTask}){
    extraReading=m;stage=7;message='第三次测量有效。请引用记录 C 的读数，再用两组数据说明原因。';el('help').textContent='';render();sceneHandle?.refresh();el('evidence-number').focus();
   }
  }
+ let presentedStage=-1,questionTimer=0;
+ function showQuestion(at,immediately=false){
+  if(at!==stage||presentedStage===at||panel.hidden)return;
+  clearTimeout(questionTimer);
+  const reveal=()=>{
+   if(at!==stage||panel.hidden)return;
+   presentedStage=at;panel.dataset.presented='true';panel.querySelector('.fg-body').inert=false;
+  };
+  if(immediately)reveal();else questionTimer=setTimeout(reveal,240);
+ }
  function render(){
   const chap=String(chapter+1).padStart(2,'0');panel.dataset.stage=String(stage);
   el('step').textContent='第 '+chap+' 章 / '+(stage===8?'已通过':Math.min(7,stage>=6?stage:stage+1)+' / 7');
@@ -4352,6 +4468,14 @@ function createFieldTutor({ask, hint, state, focusTask}){
   const progress=stage>=7?stage===8?7:6:Math.min(stage,5);
   el('road').innerHTML=checkpoints.map((name,i)=>'<li data-step="'+(i<progress?'done':i===progress?'current':'next')+'"'+(i===progress?' aria-current="step"':'')+'><span>'+(i<stage?'✓':String(i+1).padStart(2,'0'))+'</span>'+name+'</li>').join('');
   el('title').textContent=titles[stage];
+  const isQuestion=[0,3,4].includes(stage);
+  panel.dataset.question=String(isQuestion);
+  if(!isQuestion){presentedStage=-1;clearTimeout(questionTimer);}
+  const waiting=isQuestion&&presentedStage!==stage;
+  panel.dataset.presented=String(!waiting);panel.querySelector('.fg-body').inert=waiting;
+  el('task-label').textContent=isQuestion?'阿弧出题 · 在这里作答':'现在做什么';
+  el('question-copy').hidden=!isQuestion;
+  el('question-copy').textContent=stage===0?c.predict:stage===3?'对照 A 和 B，实测发生了什么变化？':'哪一个原因能解释你测到的结果？';
   el('now-lead').textContent=taskLead[stage];
   el('evidence').dataset.focus=lookFocus[stage];
   el('evidence-caption').textContent=['稍后在这里看读数','看实时读数 → 记为 A','看实时读数 → 对照位置','现在比较 A 和 B','用 A / B 支持你的解释','保留 A / B 等待复测','现在看实时读数 → 记为 C','现在用 C 作证','回看实测结论'][stage];
@@ -4387,7 +4511,8 @@ function createFieldTutor({ask, hint, state, focusTask}){
   el('next').hidden=stage!==8||chapter===chapters.length-1;el('report').hidden=stage!==8;
   drawReview();
   drawPlot([baseline,achieved,extraReading]);
-  tutor?.update({chapter,title:c.title,stage,prompt:el('prompt').textContent,feedback:message,action:taskActions[stage],nudge:taskNudges[stage]()});
+  const direction=ws().getState().mobile?'看上方答题区。':'看左上角的题目。';
+  tutor?.update({chapter,title:c.title,stage,prompt:(isQuestion?direction+' ':'')+el('prompt').textContent,feedback:message,action:taskActions[stage],nudge:(isQuestion?direction+' ':'')+taskNudges[stage]()});
   el('restart').hidden=false;
  }
  function setScene(){
@@ -4405,7 +4530,7 @@ function createFieldTutor({ask, hint, state, focusTask}){
   dispatchEvent(new Event('field:guide-layout'));
  }
  function reset(){
-  lessonReview=null;stage=0;baseline=null;achieved=null;choice=null;prediction=null;reason=null;message='';events=[];route=null;extraReading=null;turn++;el('evidence-number').value='';el('evidence-why').value='';el('relation').value='';attempts=0;localStats={conditionChanges:0,readingRetries:0,reasonRetries:0,evidenceRetries:0};conditionsWrong=false;
+  presentedStage=-1;clearTimeout(questionTimer);lessonReview=null;stage=0;baseline=null;achieved=null;choice=null;prediction=null;reason=null;message='';events=[];route=null;extraReading=null;turn++;el('evidence-number').value='';el('evidence-why').value='';el('relation').value='';attempts=0;localStats={conditionChanges:0,readingRetries:0,reasonRetries:0,evidenceRetries:0};conditionsWrong=false;
   tutor?.begin(chapter,c.title);el('help').textContent='';setScene();render();sync();
  }
  function jump(i){
@@ -4421,7 +4546,7 @@ function createFieldTutor({ask, hint, state, focusTask}){
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='FIELD_实验学习记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  function stop(goToMenu){
-  clearInterval(timer);timer=null;if(panel)panel.hidden=true;tutor?.visible(false);sceneHandle?.refresh();
+  clearInterval(timer);clearTimeout(questionTimer);timer=null;if(panel)panel.hidden=true;tutor?.visible(false);sceneHandle?.refresh();
   const evidence=el('evidence');if(evidence)evidence.hidden=true;
   if(goToMenu&&document.body.classList.contains('ws-active'))window.FIELD_MODES.menu();
   delete document.body.dataset.fieldGuidedLesson;
@@ -4536,13 +4661,28 @@ function createFieldTutor({ask, hint, state, focusTask}){
  }
  function setup(){
   panel=document.createElement('aside');panel.id='field-guide-next';panel.hidden=true;panel.setAttribute('aria-label','阿弧发布的实验任务');
-  panel.innerHTML='<header><small id="fg-step"></small><div class="fg-row" style="margin:0"><button type="button" id="fg-fold" aria-expanded="true">收起</button><button type="button" id="fg-exit">退出引导</button></div></header><div class="fg-body"><label class="fg-chapter-select">章节 <select id="fg-chapters" aria-label="选择已解锁章节"></select></label><p id="fg-chapter-title"></p><ol id="fg-road" aria-label="本关进度"></ol><div class="fg-task-meta"><span class="fg-task-label">现在做什么</span><button id="fg-repeat" class="fg-repeat" type="button">重听这步</button></div><h2 id="fg-title"></h2><p id="fg-now-lead"></p><p id="fg-prompt" class="fg-sr"></p><p id="fg-cue"></p><p id="fg-branch"></p><p id="fg-branch-focus"></p><form id="fg-write-evidence" hidden><label>记录 C 数值 <input id="fg-evidence-number" placeholder="含正负号，不写单位" inputmode="decimal" required></label><label>比较记录 C 和 <span id="fg-relation-ref">A</span><select id="fg-relation" required><option value="">选出实测关系</option><option value="greater">C 较大</option><option value="equal">两组接近</option><option value="less">C 较小</option></select></label><label>我依据哪组数据、看到了什么 <textarea id="fg-evidence-why" maxlength="200" rows="3" required></textarea></label><button data-main type="submit">核对证据</button></form><div class="fg-control" id="fg-controls" hidden><label id="fg-control-label" for="fg-move">调整量</label><input id="fg-move" type="range" min="0.6" max="2.6" step=".02" value="1"><output class="fg-number" id="fg-position" for="fg-move"></output></div><div class="fg-row" id="fg-quiz" hidden aria-label="选择现象"></div><div id="fg-reason" class="fg-reasons" hidden aria-label="选择原因"></div><div class="fg-row"><button type="button" id="fg-capture" data-main>记录读数</button><button type="button" id="fg-hint">提示</button><button type="button" id="fg-use-rules" hidden>用规则继续</button><button type="button" id="fg-restart" hidden>重来本关</button><button type="button" id="fg-next" data-main hidden>进入下一章</button><button type="button" id="fg-report" hidden>导出学习记录</button></div><p id="fg-feedback" role="status"></p><p class="fg-help" id="fg-help"></p></div>';
+  panel.innerHTML='<header><small id="fg-step"></small><div class="fg-row" style="margin:0"><button type="button" id="fg-fold" aria-expanded="true">收起</button><button type="button" id="fg-exit">退出引导</button></div></header><div class="fg-body"><label class="fg-chapter-select">章节 <select id="fg-chapters" aria-label="选择已解锁章节"></select></label><p id="fg-chapter-title"></p><ol id="fg-road" aria-label="本关进度"></ol><div class="fg-task-meta"><span id="fg-task-label" class="fg-task-label">现在做什么</span><button id="fg-repeat" class="fg-repeat" type="button">重听这步</button></div><h2 id="fg-title"></h2><p id="fg-question-copy" hidden></p><p id="fg-now-lead"></p><p id="fg-prompt" class="fg-sr"></p><p id="fg-cue"></p><p id="fg-branch"></p><p id="fg-branch-focus"></p><form id="fg-write-evidence" hidden><label>记录 C 数值 <input id="fg-evidence-number" placeholder="含正负号，不写单位" inputmode="decimal" required></label><label>比较记录 C 和 <span id="fg-relation-ref">A</span><select id="fg-relation" required><option value="">选出实测关系</option><option value="greater">C 较大</option><option value="equal">两组接近</option><option value="less">C 较小</option></select></label><label>我依据哪组数据、看到了什么 <textarea id="fg-evidence-why" maxlength="200" rows="3" required></textarea></label><button data-main type="submit">核对证据</button></form><div class="fg-control" id="fg-controls" hidden><label id="fg-control-label" for="fg-move">调整量</label><input id="fg-move" type="range" min="0.6" max="2.6" step=".02" value="1"><output class="fg-number" id="fg-position" for="fg-move"></output></div><div class="fg-row" id="fg-quiz" hidden aria-label="选择现象"></div><div id="fg-reason" class="fg-reasons" hidden aria-label="选择原因"></div><div class="fg-row"><button type="button" id="fg-capture" data-main>记录读数</button><button type="button" id="fg-hint">提示</button><button type="button" id="fg-use-rules" hidden>用规则继续</button><button type="button" id="fg-restart" hidden>重来本关</button><button type="button" id="fg-next" data-main hidden>进入下一章</button><button type="button" id="fg-report" hidden>导出学习记录</button></div><p id="fg-feedback" role="status"></p><p class="fg-help" id="fg-help"></p></div>';
   document.body.append(panel);
   const evidence=document.createElement('aside');
   evidence.id='fg-evidence';evidence.hidden=true;evidence.setAttribute('aria-label','实验记录');
   evidence.innerHTML='<h3>实验记录</h3><p class="fg-evidence-caption" id="fg-evidence-caption"></p><section class="fg-observation" aria-label="实时读数"><div><span id="fg-live-control">调整量</span><strong id="fg-live-r">—</strong><small id="fg-live-control-unit"></small></div><div><span id="fg-live-measure">测量</span><strong id="fg-live-e">—</strong><small id="fg-live-unit"></small></div></section><dl class="fg-condition"><dt>固定条件</dt><dd id="fg-condition"></dd></dl><div id="fg-samples" aria-label="两次测量"><h4>对照读数 <small id="fg-sample-unit"></small></h4><div class="fg-sample"><div><span><b>A</b> <span id="fg-a-r"></span></span><strong id="fg-a-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-a-bar"></i></div></div><div class="fg-sample"><div><span><b>B</b> <span id="fg-b-r"></span></span><strong id="fg-b-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-b-bar"></i></div></div><div class="fg-sample" id="fg-c-row" hidden><div><span><b>C</b> <span id="fg-c-r"></span></span><strong id="fg-c-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-c-bar"></i></div></div></div><dl class="fg-condition"><dt>你的预测</dt><dd id="fg-prediction">待预测</dd></dl><dl class="fg-condition fg-result" id="fg-result" hidden><dt id="fg-ratio-label">实测 B ÷ A</dt><dd id="fg-ratio">—</dd></dl>';
   evidence.insertAdjacentHTML('beforeend','<svg id="fg-plot" viewBox="0 0 260 136" role="img" hidden></svg><section id="fg-review" aria-live="polite" hidden><small id="fg-review-label"></small><h4 id="fg-review-focus"></h4><p id="fg-review-text"></p><output id="fg-review-data"></output></section>');
   panel.append(evidence);
+  const sideMode=matchMedia('(min-width:1000px) and (min-height:690px)');
+  const stack=document.createElement('div');stack.id='fg-right-stack';
+  const journey=document.createElement('section');journey.id='fg-journey';journey.setAttribute('aria-label','本关路线');
+  journey.innerHTML='<h3>本关路线</h3>';
+  const mainHeader=panel.querySelector('header'),chapterPicker=panel.querySelector('.fg-chapter-select'),road=el('road'),taskBody=panel.querySelector('.fg-body');
+  function arrangeSides(){
+   if(sideMode.matches){
+    if(!stack.isConnected)panel.append(stack);
+    stack.append(evidence,journey);journey.append(mainHeader,chapterPicker,road);
+   }else{
+    panel.prepend(mainHeader);taskBody.prepend(chapterPicker,road);panel.append(evidence);stack.remove();
+   }
+   dispatchEvent(new Event('field:guide-layout'));
+  }
+  arrangeSides();sideMode.addEventListener('change',arrangeSides);
   const companions=document.createElement('div');
   companions.id='fg-side-companions';
   companions.innerHTML='<section class="fg-side-note fg-side-left" aria-label="本关目标"><small>本关目标</small><p id="fg-lesson-target"></p><ol id="fg-lesson-path" aria-label="实验流程"><li>猜想</li><li>实测</li><li>解释</li><li>作证</li></ol></section><section class="fg-side-note fg-side-right" aria-label="读数提示"><small>读数提示</small><p id="fg-read-note"></p></section>';
@@ -4551,8 +4691,10 @@ function createFieldTutor({ask, hint, state, focusTask}){
    state:()=>window.FIELD_MODEL?.getState(),
    hint:q=>tutorHints(q)[0],
    ask:q=>window.FIELD_MODEL.coach(q,context(),tutorHints(q)),
+   onQuestion:showQuestion,
    focusTask:at=>{
     if(stage!==at)return;
+    if([0,3,4].includes(stage))showQuestion(at,true);
     if(panel.dataset.compact==='true')el('fold').click();
     const control=stage===4?el('reason').querySelector('button'):[0,3].includes(stage)?el('quiz').querySelector('button'):stage===1?el('capture'):stage===7?el('evidence-number'):el('move');
     if(control&&!control.disabled){control.focus({preventScroll:true});control.scrollIntoView({block:'nearest'});}
@@ -4597,7 +4739,7 @@ function createFieldTutor({ask, hint, state, focusTask}){
   document.body.dataset.fieldGuidedLesson='true';panel.hidden=false;el('evidence').hidden=false;
   panel.dataset.compact='false';el('fold').setAttribute('aria-expanded','true');el('fold').textContent='收起';
   tutor?.visible(true);
-  try{jump(unlocked());tutor?.entrance(chapter);window.FIELD_MODEL?.auto();clearInterval(timer);timer=setInterval(sync,180)}catch(e){el('feedback').textContent='工作台未能进入教学场景：'+e.message}
+  try{const first=unlocked();tutor?.entrance(first);jump(first);window.FIELD_MODEL?.auto();clearInterval(timer);timer=setInterval(sync,180)}catch(e){el('feedback').textContent='工作台未能进入教学场景：'+e.message}
  });
  addEventListener('field:mode-change',e=>{if(!panel||panel.hidden||e.detail?.level==='guided')return;stop(false)});
  addEventListener('field:model-work',()=>{if(panel&&!panel.hidden)tutor?.status();});
