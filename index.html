@@ -717,6 +717,15 @@ body[data-field-guided-lesson=true] #space{
  mask-image:linear-gradient(to bottom,#000 calc(var(--field-guided-scene-bottom,75dvh) - clamp(26px,6dvh,72px)),transparent var(--field-guided-scene-bottom,75dvh));
 }
 body[data-field-guided-lesson=true] :is(#field-tutor,#field-tutor-content,#field-tutor .ft-log,#field-tutor .ft-actions){background-color:transparent;box-shadow:none}
+
+/* Three comparative choices, visible without opening a menu. */
+#fg-write-evidence #fg-relation{padding:0;margin:2px 0;min-inline-size:0;border:0}
+#fg-write-evidence #fg-relation legend{padding:0 0 5px;color:#d3e6eb;font-size:12px}
+#fg-write-evidence .fg-relation-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#fg-write-evidence .fg-relation-choices label{display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:4px 3px;border:1px solid #48616d;background:#1a2a32;color:#e9f7f9;border-radius:5px;cursor:pointer;font-size:clamp(11px,.9vw,14px);line-height:1.25;text-align:center}
+#fg-write-evidence .fg-relation-choices label:has(input:checked){border-color:#92d9cb;background:#244641;color:#effffa}
+#fg-write-evidence .fg-relation-choices label:has(input:focus-visible){outline:2px solid #a9e5de;outline-offset:2px}
+#fg-write-evidence .fg-relation-choices input{flex:0 0 auto;inline-size:13px;block-size:13px;min-height:0;margin:0;padding:0;accent-color:#a6e7da}
 </style></head>
 <body>
 <div id="particle-stage"><iframe id="particle" title="已封存的三维薄膜视觉模块" tabindex="-1"></iframe></div>
@@ -4568,7 +4577,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   dispatchEvent(new Event('field:guide-layout'));
  }
  function reset(){
-  presentedStage=-1;clearTimeout(questionTimer);lessonReview=null;stage=0;baseline=null;achieved=null;choice=null;prediction=null;reason=null;message='';events=[];route=null;extraReading=null;turn++;el('evidence-number').value='';el('evidence-why').value='';el('relation').value='';attempts=0;localStats={conditionChanges:0,readingRetries:0,reasonRetries:0,evidenceRetries:0};conditionsWrong=false;
+  presentedStage=-1;clearTimeout(questionTimer);lessonReview=null;stage=0;baseline=null;achieved=null;choice=null;prediction=null;reason=null;message='';events=[];route=null;extraReading=null;turn++;el('evidence-number').value='';el('evidence-why').value='';el('relation').querySelectorAll('input').forEach(x=>x.checked=false);attempts=0;localStats={conditionChanges:0,readingRetries:0,reasonRetries:0,evidenceRetries:0};conditionsWrong=false;
   tutor?.begin(chapter,c.title);el('help').textContent='';setScene();render();sync();
  }
  function jump(i){
@@ -4651,7 +4660,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   e.preventDefault();tutor?.activity();if(stage!==7||!extraReading)return;
   const validation=adaptive.evidence(el('evidence-number').value,extraReading);
   if(!validation.ok){message=validation.reason==='number'?'请输入记录 C 的数字，可以带负号，不要写单位。':'这个数字不是记录 C 的读数。检查你是否抄成 A、B，或者漏了负号。';localStats.evidenceRetries++;render();return;}
-  const rel=adaptive.compare(route,baseline,achieved,extraReading), selected=el('relation').value;
+  const rel=adaptive.compare(route,baseline,achieved,extraReading), selected=new FormData(el('write-evidence')).get('measuredRelation');
   if(!rel||selected!==rel.relation){
    message='对照组是 '+(rel?.slot||'A')+'，比较 '+f(rel?.ref)+' 和 '+f(extraReading.value)+' '+c.unit+' 的实际大小和符号。';localStats.evidenceRetries++;render();return;
   }
@@ -4699,7 +4708,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
  }
  function setup(){
   panel=document.createElement('aside');panel.id='field-guide-next';panel.hidden=true;panel.setAttribute('aria-label','阿弧发布的实验任务');
-  panel.innerHTML='<header><small id="fg-step"></small><div class="fg-row" style="margin:0"><button type="button" id="fg-fold" aria-expanded="true">收起</button><button type="button" id="fg-exit">退出引导</button></div></header><div class="fg-body"><label class="fg-chapter-select">章节 <select id="fg-chapters" aria-label="选择已解锁章节"></select></label><p id="fg-chapter-title"></p><ol id="fg-road" aria-label="本关进度"></ol><div class="fg-task-meta"><span id="fg-task-label" class="fg-task-label">现在做什么</span><button id="fg-repeat" class="fg-repeat" type="button">重听这步</button></div><h2 id="fg-title"></h2><p id="fg-question-copy" hidden></p><p id="fg-now-lead"></p><p id="fg-prompt" class="fg-sr"></p><p id="fg-cue"></p><p id="fg-branch"></p><p id="fg-branch-focus"></p><form id="fg-write-evidence" hidden><label>记录 C 数值 <input id="fg-evidence-number" placeholder="含正负号，不写单位" inputmode="decimal" required></label><label>比较记录 C 和 <span id="fg-relation-ref">A</span><select id="fg-relation" required><option value="">选出实测关系</option><option value="greater">C 较大</option><option value="equal">两组接近</option><option value="less">C 较小</option></select></label><label>我依据哪组数据、看到了什么 <textarea id="fg-evidence-why" maxlength="200" rows="3" required></textarea></label><button data-main type="submit">核对证据</button></form><div class="fg-control" id="fg-controls" hidden><label id="fg-control-label" for="fg-move">调整量</label><input id="fg-move" type="range" min="0.6" max="2.6" step=".02" value="1"><output class="fg-number" id="fg-position" for="fg-move"></output></div><div class="fg-row" id="fg-quiz" hidden aria-label="选择现象"></div><div id="fg-reason" class="fg-reasons" hidden aria-label="选择原因"></div><div class="fg-row"><button type="button" id="fg-capture" data-main>记录读数</button><button type="button" id="fg-hint">提示</button><button type="button" id="fg-use-rules" hidden>用规则继续</button><button type="button" id="fg-restart" hidden>重来本关</button><button type="button" id="fg-next" data-main hidden>进入下一章</button><button type="button" id="fg-report" hidden>导出学习记录</button></div><p id="fg-feedback" role="status"></p><p class="fg-help" id="fg-help"></p></div>';
+  panel.innerHTML='<header><small id="fg-step"></small><div class="fg-row" style="margin:0"><button type="button" id="fg-fold" aria-expanded="true">收起</button><button type="button" id="fg-exit">退出引导</button></div></header><div class="fg-body"><label class="fg-chapter-select">章节 <select id="fg-chapters" aria-label="选择已解锁章节"></select></label><p id="fg-chapter-title"></p><ol id="fg-road" aria-label="本关进度"></ol><div class="fg-task-meta"><span id="fg-task-label" class="fg-task-label">现在做什么</span><button id="fg-repeat" class="fg-repeat" type="button">重听这步</button></div><h2 id="fg-title"></h2><p id="fg-question-copy" hidden></p><p id="fg-now-lead"></p><p id="fg-prompt" class="fg-sr"></p><p id="fg-cue"></p><p id="fg-branch"></p><p id="fg-branch-focus"></p><form id="fg-write-evidence" hidden><label>记录 C 数值 <input id="fg-evidence-number" placeholder="含正负号，不写单位" inputmode="decimal" required></label><fieldset id="fg-relation"><legend>比较记录 C 和 <span id="fg-relation-ref">A</span></legend><div class="fg-relation-choices"><label><input type="radio" name="measuredRelation" value="greater" required> C 较大</label><label><input type="radio" name="measuredRelation" value="equal"> 两组接近</label><label><input type="radio" name="measuredRelation" value="less"> C 较小</label></div></fieldset><label>我依据哪组数据、看到了什么 <textarea id="fg-evidence-why" maxlength="200" rows="3" required></textarea></label><button data-main type="submit">核对证据</button></form><div class="fg-control" id="fg-controls" hidden><label id="fg-control-label" for="fg-move">调整量</label><input id="fg-move" type="range" min="0.6" max="2.6" step=".02" value="1"><output class="fg-number" id="fg-position" for="fg-move"></output></div><div class="fg-row" id="fg-quiz" hidden aria-label="选择现象"></div><div id="fg-reason" class="fg-reasons" hidden aria-label="选择原因"></div><div class="fg-row"><button type="button" id="fg-capture" data-main>记录读数</button><button type="button" id="fg-hint">提示</button><button type="button" id="fg-use-rules" hidden>用规则继续</button><button type="button" id="fg-restart" hidden>重来本关</button><button type="button" id="fg-next" data-main hidden>进入下一章</button><button type="button" id="fg-report" hidden>导出学习记录</button></div><p id="fg-feedback" role="status"></p><p class="fg-help" id="fg-help"></p></div>';
   document.body.append(panel);
   const evidence=document.createElement('aside');
   evidence.id='fg-evidence';evidence.hidden=true;evidence.setAttribute('aria-label','实验记录');
