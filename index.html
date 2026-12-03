@@ -710,6 +710,13 @@ body[data-field-guided-lesson=true] #ws-ui:not(.mobile) #ws-viewbar{left:calc(va
  #field-guide-next #fg-journey header button{background:none;border-color:transparent;color:#adc4c9}
  #field-guide-next #fg-journey header button:is(:hover,:focus-visible){border-color:#608d8a;color:#e4f7f4}
 }
+
+/* Continue the existing membrane below the scene, rather than painting a black chat slab. */
+body[data-field-guided-lesson=true] #particle-stage{clip-path:none!important}
+body[data-field-guided-lesson=true] #space{
+ mask-image:linear-gradient(to bottom,#000 calc(var(--field-guided-scene-bottom,75dvh) - clamp(26px,6dvh,72px)),transparent var(--field-guided-scene-bottom,75dvh));
+}
+body[data-field-guided-lesson=true] :is(#field-tutor,#field-tutor-content,#field-tutor .ft-log,#field-tutor .ft-actions){background-color:transparent;box-shadow:none}
 </style></head>
 <body>
 <div id="particle-stage"><iframe id="particle" title="已封存的三维薄膜视觉模块" tabindex="-1"></iframe></div>
@@ -2918,7 +2925,7 @@ camera.position.lerpVectors(atlasPos,poseCamera.position,blend);camera.quaternio
    if(frameCount%150===0){const desired=mobile&&slowFrames>50?.68:1;if(lastBackgroundBudget!==desired){lastBackgroundBudget=desired;for(const cloud of stellarBundles){if(cloud.userData.stellarRole!=='ground')continue;const n=cloud.geometry.getAttribute('position').count;if(desired===1)cloud.geometry.setIndex(null);else {const indices=[];for(let i=0;i<n;i++)if(stellarHash(i*29)>.32)indices.push(i);cloud.geometry.setIndex(indices)}}}}
   }
   function finishGestures(){clearTimeout(longPressTimer);if(touchDrag?.mode==='object'&&touchDrag.moved)finishTouchEdit();else if(drag)endDrag();activeTouches.clear();touchDrag=null;twoGesture=null;if(sheetGesture)endSheet();if(sizeGesture)resizeHandle.onpointerup();if(editing)commitEdit()}
-  function beforeRender(){if(!active||blend<.995)return;const r=smoothRect;renderer.setScissorTest(false);renderer.clear();renderer.setScissor(Math.round(r.x),Math.round(height-r.y-r.h),Math.round(r.w),Math.round(r.h));renderer.setScissorTest(true);$('particle-stage').style.clipPath='inset('+r.y+'px '+Math.max(0,width-r.x-r.w)+'px '+Math.max(0,height-r.y-r.h)+'px '+r.x+'px)'}
+  function beforeRender(){if(!active||blend<.995)return;const r=smoothRect;renderer.setScissorTest(false);renderer.clear();renderer.setScissor(Math.round(r.x),Math.round(height-r.y-r.h),Math.round(r.w),Math.round(r.h));renderer.setScissorTest(true);if(document.body.dataset.fieldGuidedLesson==='true'){document.body.style.setProperty('--field-guided-scene-bottom',Math.round(r.y+r.h)+'px');$('particle-stage').style.clipPath='none';return;}$('particle-stage').style.clipPath='inset('+r.y+'px '+Math.max(0,width-r.x-r.w)+'px '+Math.max(0,height-r.y-r.h)+'px '+r.x+'px)'}
   function afterRender(){renderer.setScissorTest(false)}
 /* Spatial Assist: world-coordinate geometry and transient interaction aids.
    No scene source, field formula or physical integration is replaced here. */
