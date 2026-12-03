@@ -467,6 +467,11 @@ body[data-field-guided-lesson=true] #ws-ui:not(.mobile) #ws-viewbar{left:calc(va
  #fg-evidence .fg-observation strong{font-size:18px}
  #fg-evidence .fg-observation small{font-size:9px}
 }
+@media(max-width:759px),(max-width:979px) and (pointer:coarse) and (not (any-pointer:fine)) and (not (any-hover:hover)){
+ #field-guide-next:is([data-stage="2"],[data-stage="6"]) :is(.fg-task-meta,h2,#fg-cue){display:none}
+ #field-guide-next:is([data-stage="2"],[data-stage="6"]) .fg-body{padding-block:4px}
+ #field-guide-next:is([data-stage="2"],[data-stage="6"]) #fg-controls{margin-top:1px}
+}
 </style></head>
 <body>
 <div id="particle-stage"><iframe id="particle" title="已封存的三维薄膜视觉模块" tabindex="-1"></iframe></div>
@@ -4009,9 +4014,8 @@ function createFieldTutor({ask, hint, state, focusTask}){
  
  function scroll(){requestAnimationFrame(()=>{
   const shown=[...log.querySelectorAll('.ft-message:not([hidden]):not(.ft-leaving)')];
-  if(shown.length>1&&log.scrollHeight>log.clientHeight+3){
-   shown[0].hidden=true;
-  }
+  const css=getComputedStyle(log), capacity=log.clientHeight-(parseFloat(css.paddingTop)||0)-(parseFloat(css.paddingBottom)||0);
+  if(shown.length>1&&shown.reduce((h,n)=>h+n.getBoundingClientRect().height,parseFloat(css.rowGap)||0)>capacity+1){shown[0].hidden=true;}
   log.scrollTop=log.scrollHeight;
  });}
  function say(text,student=false,status=false){
