@@ -805,13 +805,196 @@ body[data-field-guided-lesson=true] :is(#field-tutor,#field-tutor-content,#field
  body[data-field-guided-lesson=true] #ws-ui.mobile #ws-viewbar{display:flex;flex-direction:row;width:auto;max-width:calc(100vw - 18px);height:auto;top:calc(62px + env(safe-area-inset-top));right:9px!important;gap:2px;padding:3px}
  body[data-field-guided-lesson=true] #ws-ui.mobile #ws-viewbar button{inline-size:44px;min-inline-size:44px;block-size:44px;min-block-size:44px;padding:0}
 }
+
+/* FIELD: polished controls share geometry, not a cover of glass. */
+:root{
+ --field-calm-out:cubic-bezier(.18,.82,.26,1);
+ --field-settle:cubic-bezier(.2,.72,.25,1);
+ --field-shell:#121517;
+ --field-edge:#373d42;
+ --field-text:#edf0f2;
+ --field-quiet:#b2bac1;
+}
+body[data-field-level=splash] #home .home-copy{top:50%}
+body[data-field-level=splash] #enter{
+ top:auto;bottom:22%;min-height:49px;display:inline-flex;justify-content:center;align-items:center;gap:17px;padding:0 18px 0 22px;
+ border:1px solid #e7edf1;border-radius:999px;background:#e7edf1;color:#121619;
+ font:650 14px/1 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:.03em;box-shadow:none;
+ transition:background-color .2s,color .2s,border-color .2s,scale .19s var(--field-calm-out);
+}
+#enter::before,#enter::after{display:none!important}
+#enter svg,#field-mode-nav .field-mode-arrow{inline-size:19px;block-size:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+body[data-field-level=splash] #enter:hover{background:white;border-color:white}
+body[data-field-level=splash] #enter:active{scale:.96}
+body[data-field-level=splash] #enter:focus-visible,#field-level-back:focus-visible{outline:2px solid #eef2f4;outline-offset:5px}
+#field-level-back{top:max(26px,env(safe-area-inset-top));right:max(30px,env(safe-area-inset-right));min-height:42px;border-color:#454b51;border-radius:10px;background:#15191c;color:var(--field-text);transition:background-color .18s,border-color .18s,opacity .2s}
+#field-level-back:hover{background:#24292f;border-color:#727981}
+/* The titles and their explanation belong together, to the left of the model. */
+#field-mode-root{
+ --mode-rail:clamp(30px,7.5vw,122px);
+ --mode-width:clamp(280px,26vw,390px);
+}
+#field-mode-title{left:var(--mode-rail);right:auto;top:clamp(110px,24.5dvh,236px);width:var(--mode-width);text-align:left;font-size:clamp(29px,3.4vw,53px);line-height:1.17;color:var(--field-text);letter-spacing:-.025em}
+#field-mode-nav{left:var(--mode-rail);right:auto;top:clamp(180px,38dvh,351px);width:var(--mode-width);max-width:none;gap:0;align-items:stretch;border-bottom:1px solid #32383e}
+#field-mode-nav button{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:0 10px;align-content:center;width:100%;min-height:102px;padding:13px 8px 14px 0;
+ text-align:left;border:0;border-top:1px solid #3c4248;border-radius:0;opacity:1;translate:none;color:#e6eaed;background:none;
+ transition:color .16s ease,background-color .2s var(--field-calm-out);
+}
+#field-mode-nav button[aria-current=true]{translate:none;color:#fff}
+#field-mode-nav button:hover{background:#171a1d}
+#field-mode-nav button:focus-visible{outline:2px solid #c6cdd1;outline-offset:2px;border-radius:4px}
+#field-mode-nav button:active .field-mode-arrow{translate:3px 0}
+#field-mode-nav .mode-name{font-size:clamp(24px,2.17vw,35px);line-height:1.15;grid-column:1}
+#field-mode-nav .mode-en{font:12px/1.35 system-ui,sans-serif;color:#b5bec5;margin:4px 0 0;grid-column:1}
+#field-mode-nav .field-mode-summary{font:13px/1.45 system-ui,"Microsoft YaHei",sans-serif;color:#b8c1c7;grid-column:1;margin-top:7px}
+#field-mode-nav .field-mode-arrow{position:relative;align-self:center;justify-self:center;grid-column:2;grid-row:1/4;opacity:.72;transition:translate .24s var(--field-calm-out),opacity .18s}
+#field-mode-nav button:is(:hover,[aria-current=true]) .field-mode-arrow{translate:3px 0;opacity:1}
+#field-mode-copy{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#field-mode-root[data-shifting=true] #field-mode-title,#field-mode-root[data-shifting=true] #field-mode-nav{pointer-events:none;translate:0 -5px}
+#field-mode-root[data-shifting=true] #field-mode-nav button{pointer-events:none}
+@media(max-width:850px){
+ #field-mode-title{top:max(103px,13dvh);left:24px;right:24px;width:auto;text-align:center;font-size:clamp(25px,5vw,34px)}
+ #field-mode-nav{top:auto;bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px));left:24px;right:24px;width:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:15px;row-gap:0;border-bottom:0}
+ #field-mode-nav button{min-height:110px;grid-template-columns:minmax(0,1fr) 19px;gap:0 4px;padding:10px 2px 10px 0}
+ #field-mode-nav .mode-name{font-size:clamp(20px,5.3vw,27px)}
+ #field-mode-nav .mode-en{font-size:11px}
+ #field-mode-nav .field-mode-summary{grid-column:1/-1;font-size:12px;line-height:1.5;margin-top:7px}
+ #field-mode-nav .field-mode-arrow{width:15px;height:15px;grid-row:1/3}
+ #field-level-back{top:max(20px,env(safe-area-inset-top));right:20px}
+ body[data-field-level=splash] #enter{bottom:19%}
+}
+@media(max-width:600px) and (max-height:670px){
+ #field-mode-title{top:max(78px,11.5dvh)}
+ #field-mode-nav{bottom:max(15px,env(safe-area-inset-bottom));left:18px;right:18px}
+ #field-mode-nav button{min-height:99px}
+ body[data-field-level=splash] #enter{bottom:17%}
+}
+/* Common instrument proportions. The data remains rectangular and strongly aligned. */
+#field-guide-next,#field-guide-next #fg-evidence{border-radius:14px;border-color:#3a4045}
+#field-guide-next[data-question=true]{border-radius:12px 15px 15px 15px;border-left-width:1px}
+#field-guide-next :is(button,select),#fg-exit{border-radius:8px}
+#field-guide-next :is(#fg-quiz,#fg-reason) button{border-radius:9px;transition:background-color .18s,border-color .18s,scale .17s var(--field-calm-out)}
+#field-guide-next :is(#fg-quiz,#fg-reason) button:active{scale:.985}
+#field-guide-next #fg-evidence .fg-observation>div{border-radius:7px}
+#field-guide-next #fg-evidence [data-slot-state=empty]{opacity:.64}
+#field-guide-next #fg-evidence[data-focus=preview] :is(#fg-samples,#fg-prediction-line){display:none}
+#fg-evidence:not([data-focus=preview]) .fg-record-empty{display:none}
+#fg-evidence .fg-record-empty{color:#b4bdc3;margin:11px 0 0;font-size:12px;line-height:1.45}
+#field-guide-next #fg-evidence .fg-observation strong{font-variant-numeric:tabular-nums}
+#field-guide-next .fg-body,#field-guide-next #fg-right-stack{scrollbar-color:#565e65 transparent;scrollbar-width:thin}
+#fg-exit,#field-tutor .ft-fold{transition:background-color .18s,border-color .18s,color .18s}
+#field-tutor .ft-form{transition:box-shadow .2s,background-color .2s}
+#field-tutor .ft-form .ft-send{transition:background-color .18s,scale .2s var(--field-calm-out)}
+#field-tutor .ft-form .ft-send:active{scale:.91}
+#field-tutor .ft-message{overflow-wrap:anywhere}
+#field-tutor :is(.ft-actions,.ft-fold) button:focus-visible,#field-guide-next button:focus-visible{outline-offset:2px}
+#field-guide-next .fg-body[data-stage-enter]{animation:field-step-appear .28s var(--field-calm-out) both}
+#field-guide-next[data-question=true][data-presented=true] .fg-body{animation:field-question-appear .36s var(--field-calm-out) both;transform-origin:18px 3px}
+@keyframes field-step-appear{from{opacity:.56;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes field-question-appear{from{opacity:0;transform:translateY(8px) scale(.977)}68%{opacity:1;transform:translateY(-1px) scale(1.002)}to{opacity:1;transform:none}}
+@media(max-width:759px),(max-width:979px) and (pointer:coarse) and (not (any-pointer:fine)) and (not (any-hover:hover)){
+ #field-guide-next[data-mobile-layout=true]{border-radius:14px}
+ #field-guide-next[data-mobile-layout=true] #fg-pocket{position:relative;isolation:isolate;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:4px 6px;--pane-slot:0}
+ #field-guide-next[data-mobile-pane=evidence] #fg-pocket{--pane-slot:1}
+ #field-guide-next[data-mobile-pane=journey] #fg-pocket{--pane-slot:2}
+ #field-guide-next #fg-pocket::before{content:"";position:absolute;inset:4px auto 4px 6px;z-index:-1;width:calc((100% - 12px)/3);border-radius:7px;background:#292e33;transform:translateX(calc(var(--pane-slot)*100%));transition:transform .3s var(--field-calm-out);pointer-events:none}
+ #field-guide-next #fg-pocket button[aria-pressed=true]{background:none}
+ #field-guide-next #fg-pocket button{min-height:37px}
+ #field-guide-next[data-mobile-layout=true] :is(#fg-evidence,#fg-journey)[data-pane-enter]{animation:field-step-appear .23s var(--field-calm-out) both}
+}
+@media(prefers-reduced-motion:reduce){
+ #enter,#field-level-back,#field-mode-root :is(button,#field-mode-title,#field-mode-nav,.field-mode-arrow),#field-guide-next *,#field-guide-next #fg-pocket::before,#field-tutor *{transition:none!important;animation:none!important}
+}
+@media(min-width:1000px) and (min-height:690px){
+ #fg-journey #fg-road::after{content:"";position:absolute;inset:10.5px auto auto 1px;width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:1px solid #fff;background:#e3e8ec;box-shadow:0 0 0 3px #d9e0e82b;transform:translateY(calc(29px * var(--field-route-stop,0)));transition:transform .31s var(--field-calm-out),opacity .16s;pointer-events:none}
+ #fg-journey #fg-road[data-route-done=true]::after{opacity:0}
+ #fg-journey #fg-road li[data-step=current]::before{box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){#fg-journey #fg-road::after{transition:none}}
+
+/* FIELD free atlas + free workstation only. Scene / physics dimensions stay native. */
+body[data-field-level="free"] :is(#browse,#focus,#ws-ui) {
+  --wb-ink:#edf0f2;--wb-muted:#b0b7be;--wb-line:#343a3f;--wb-panel:#141719;
+  --wb-ease:cubic-bezier(.2,.76,.23,1);--wb-radius:12px;
+}
+body[data-field-level="free"] :is(#browse,#focus,#ws-ui) button:focus-visible {
+  outline:2px solid #e1e5e8;outline-offset:3px;
+}
+body[data-field-level="free"] :is(#focus-button,#experiment) {
+  min-height:44px;background:#ebedef;color:#121416;border:1px solid #ebedef;
+  box-shadow:none;font-weight:650;letter-spacing:.08em;
+  transition:background-color .16s,scale .16s var(--wb-ease);
+}
+body[data-field-level="free"] :is(#focus-button,#experiment):hover {background:#fff}
+body[data-field-level="free"] :is(#focus-button,#experiment):active {scale:.97}
+body[data-field-level="free"] .browse-footer :is(#previous,#next) {width:44px;height:44px;background:#101214e8;color:#d8dcdf;border-color:#52595f}
+body[data-field-level="free"] :is(.wb-atlas-hint,.wb-focus-hint) {
+  color:#aeb6bd;font:12px/1.6 system-ui,"Microsoft YaHei UI",sans-serif;letter-spacing:.02em;
+}
+body[data-field-level="free"] .wb-atlas-hint {margin:0 0 3px;text-align:right}
+body[data-field-level="free"] .wb-focus-hint {margin:14px 0 0}
+body[data-field-level="free"] #browse-caption {color:#e0e3e6}
+body[data-field-level="free"] #directory .nav-item {text-shadow:0 2px 6px #000}
+body[data-field-level="free"] #focus :is(#focus-title,#focus-subtitle,#focus-description) {text-shadow:0 1px 9px #000,0 0 20px #000}
+
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui {
+  --panel:var(--wb-panel);--line:#2e3439;--text:var(--wb-ink);--muted:var(--wb-muted);
+}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui :is(.ws-panel,.ws-inspector,.ws-toolbar,.ws-popover) {border-radius:var(--wb-radius)}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui :is(.ws-canvas-chip,.ws-viewbar) {border-radius:10px}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .ws-viewbar button {border-radius:7px}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui :is(.ws-toolbar,.ws-mobile-toolbar) button {border-radius:8px}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .ws-section-head h2 {font-size:14px;font-weight:650}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .ws-left .ws-object-panel {flex:0 1 auto;min-height:0}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .ws-left [data-action="collapse-left"] {margin-top:auto;border-radius:8px}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .wb-first-action {
+  padding:15px 14px 13px;flex:none;border-top:1px solid #30363b;
+  color:var(--wb-ink);background:linear-gradient(180deg,#171a1ce8,#171a1c30);border-radius:0 0 10px 10px;
+}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .wb-first-action h3 {font-size:14px;font-weight:650;margin:0}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .wb-first-action p {font-size:12px;line-height:1.65;color:var(--wb-muted);margin:6px 0 10px}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .wb-first-action button {padding:0 8px;justify-content:space-between;gap:15px;background:#262b2f;border:1px solid #3c444a;font-size:12px;border-radius:7px}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .wb-first-action button:hover {background:#353b40}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .wb-action-arrow {
+  width:7px;height:7px;margin-inline-end:4px;border-block-start:1px solid currentColor;border-inline-end:1px solid currentColor;transform:rotate(45deg);
+}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui #r3-probe h3:has(+ .r3-probe-number) {
+  margin:2px 0 0;padding:11px 12px 0;background:#202427;border:1px solid #3b4146;border-bottom:0;
+  border-radius:10px 10px 0 0;
+}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui #r3-probe .r3-probe-number {
+  letter-spacing:-.048em;font-size:clamp(34px,3.05vw,45px);line-height:1.22;
+  background:#202427;border:1px solid #3b4146;border-top:0;border-radius:0 0 10px 10px;
+  padding:5px 12px 10px;margin-bottom:9px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .ws-inspector-head {min-height:69px}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui .ws-tabs [aria-selected="true"] {background:#ffffff09}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui.mobile .ws-sheet {background:#171a1d;border-radius:16px 16px 0 0;border-color:#3b4248}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui.mobile .ws-sheet-handle {width:100%}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui.mobile .ws-sheet.peek #ws-sheet-title::after {content:" · 上拉查看";font-weight:400;font-size:11px;color:#b0b7be}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui.mobile .ws-mobile-toolbar {border-radius:12px;background:#181b1e;border-color:#3b4248}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui.mobile .ws-mobile-toolbar button[aria-pressed="true"] {background:#30363b;color:#fff}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui.mobile .ws-viewbar {
+  flex-direction:row;gap:0;top:calc(66px + env(safe-area-inset-top));
+  background:#141719eb;border-color:#394146;
+}
+body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui.mobile .ws-viewbar button {min-width:44px;min-height:44px;padding-inline:4px}
+@media (max-height:730px) {body[data-field-level="free"].ws-active #ws-ui .wb-first-action {display:none}}
+@media(prefers-reduced-motion:no-preference){
+ body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui.live :is(.ws-left,.ws-inspector,.ws-toolbar,.ws-mobile-toolbar) {animation:wb-arrive .25s var(--wb-ease) both}
+ body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui.mobile .ws-sheet:not(.peek,.dragging) .ws-sheet-body {animation:wb-readings .22s var(--wb-ease) both}
+ body[data-field-level="free"].ws-active:not([data-field-guided-lesson="true"]) #ws-ui :is(.ws-toolbar,.ws-mobile-toolbar,.ws-viewbar) button {transition:background-color .15s,color .15s,border-color .15s}
+ @keyframes wb-arrive {from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+ @keyframes wb-readings {from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+}
 </style></head>
 <body>
 <div id="particle-stage"><iframe id="particle" title="已封存的三维薄膜视觉模块" tabindex="-1"></iframe></div>
 <div id="shade"></div><canvas id="space" aria-label="FIELD 三维实验图谱"></canvas>
 <button class="brand" id="brand" aria-label="返回首页"><strong>FIELD.</strong><small>场域 · 静电场图谱</small></button>
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-<section id="home" class="screen active" aria-label="环形首页"><div class="home-copy"><h1>始于电荷，<span>看见场域。</span></h1><p>INTERACTIVE ELECTROSTATIC ATLAS</p></div><button class="pill" id="enter">进入场域</button></section>
+<section id="home" class="screen active" aria-label="环形首页"><div class="home-copy"><h1>始于电荷，<span>看见场域。</span></h1><p>INTERACTIVE ELECTROSTATIC ATLAS</p></div><button class="pill" id="enter"><span>进入场域</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></button></section>
 <div id="dial"><canvas id="wheel"></canvas></div>
 <canvas class="compass" id="compass"></canvas>
 <section id="browse" class="screen" aria-label="实验漫游"><nav id="directory" aria-label="实验目录"></nav><div class="browse-footer"><p id="browse-caption"></p><button class="round" id="previous" aria-label="上一个实验">↑</button> <button class="round" id="next" aria-label="下一个实验">↓</button> <button class="pill" id="focus-button">聚焦实验</button></div></section>
@@ -3763,7 +3946,7 @@ function createFieldIntelligentCore(T,template){
 (()=>{'use strict';
  const host={scene,camera,renderer,root,groups,homes,charts,reduced};
  const inWorkspace=()=>document.body.classList.contains('ws-active');
- const ui=document.createElement('section');ui.id='field-mode-root';ui.setAttribute('aria-label','模式选择');ui.innerHTML='<h1 id="field-mode-title">选择你的探索方式</h1><nav id="field-mode-nav" aria-label="探索模式"><button data-mode="guided" aria-current="true"><span class="mode-name">实验闯关</span><span class="mode-en" lang="en">Lab Challenges</span></button><button data-mode="free" aria-current="false"><span class="mode-name">场域工作台</span><span class="mode-en" lang="en">Field Workbench</span></button></nav><p id="field-mode-copy">从猜想到实测，一关一关验证。</p><section id="field-guided-stage" hidden><h2>让好奇，成为线索。</h2><p>先建立观察与测量的方法，再在同一个实验场中逐步探索。</p><ol><li>新手指导</li><li>知识教学</li><li>实验实践</li><li>学习评价</li></ol><p class="model-gate">正在进入实验闯关…</p></section>';document.body.append(ui);
+ const ui=document.createElement('section');ui.id='field-mode-root';ui.setAttribute('aria-label','模式选择');ui.innerHTML='<h1 id="field-mode-title">选择你的探索方式</h1><nav id="field-mode-nav" aria-label="探索模式"><button data-mode="guided" aria-current="true"><span class="mode-name">实验闯关</span><span class="mode-en" lang="en">Lab Challenges</span><span class="field-mode-summary">从猜想到实测，一关一关验证。</span><svg class="field-mode-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></button><button data-mode="free" aria-current="false"><span class="mode-name">场域工作台</span><span class="mode-en" lang="en">Field Workbench</span><span class="field-mode-summary">摆电荷、放探针，自己设计实验。</span><svg class="field-mode-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></button></nav><p id="field-mode-copy">从猜想到实测，一关一关验证。</p><section id="field-guided-stage" hidden><h2>让好奇，成为线索。</h2><p>先建立观察与测量的方法，再在同一个实验场中逐步探索。</p><ol><li>新手指导</li><li>知识教学</li><li>实验实践</li><li>学习评价</li></ol><p class="model-gate">正在进入实验闯关…</p></section>';document.body.append(ui);
  const back=document.createElement('button');back.id='field-level-back';back.textContent='返回模式选择';back.hidden=true;document.body.append(back);
  const $mode=id=>document.getElementById(id),stage=new T.Group();stage.name='FIELD two-level atlas';host.scene.add(stage);
  const life=new T.Group(),freeRing=new T.Group();stage.add(life,freeRing);const centers=[new T.Vector3(0,0,0),new T.Vector3(8,.6,-6)];
@@ -3789,7 +3972,7 @@ function createFieldIntelligentCore(T,template){
   const now=performance.now(),dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;frameCount++;if(!host.reduced.matches)clock+=dt;
   for(let j=0;j<4;j++){const step=dt/4;velocityMode+=(8.1*8.1*(target-travelMode)-16.52*velocityMode)*step;velocityMode=Math.max(-3,Math.min(3,velocityMode));travelMode+=velocityMode*step}
   if(pending!==null&&Math.abs(travelMode-target)<.02&&Math.abs(velocityMode)<.06)enterSelected();
-  const moving=['entering-modes','entering-free','entering-guided','returning'].includes(level);progress=moving?Math.min(1,(now-start)/(host.reduced.matches?180:1300)):0;const ease=progress*progress*(3-2*progress),mobile=innerWidth<700;
+  const moving=['entering-modes','entering-free','entering-guided','returning'].includes(level);const duration=host.reduced.matches?150:level==='entering-modes'?760:level==='returning'?700:1050;progress=moving?Math.min(1,(now-start)/duration):0;const ease=progress*progress*(3-2*progress),mobile=innerWidth<700;
   const point=centers[0].clone().lerp(centers[1],travelMode),bias=mobile?0:-1.65,guideMix=level==='entering-guided'?ease:level==='guided'?1:level==='returning'&&target===0?1-ease:0,view=point.clone().add(new T.Vector3(bias,mobile?-.1:0,11-guideMix*2.0));look.copy(point).add(new T.Vector3(bias,mobile?-.1:0,0));
   let childMix=level==='entering-free'?ease:level==='returning'&&target===1?1-ease:0;
   host.camera.position.copy(view);host.camera.lookAt(look);if(childMix){host.camera.position.lerp(nativePosition,childMix);host.camera.quaternion.slerp(nativeQuaternion,childMix)}if(level==='entering-modes'){host.camera.position.lerp(nativePosition,1-ease);host.camera.quaternion.slerp(nativeQuaternion,1-ease)}host.camera.updateMatrixWorld(true);cameraMVP.multiplyMatrices(host.camera.projectionMatrix,host.camera.matrixWorldInverse);
@@ -3813,12 +3996,12 @@ function createFieldIntelligentCore(T,template){
   host.renderer.domElement.style.cursor=hoverMode>=0?'pointer':'default';}
  addEventListener('pointermove',pointerHit,{passive:true});
  addEventListener('wheel',e=>{if(inWorkspace())return;if(level==='free'||level==='splash')return;e.preventDefault();e.stopImmediatePropagation();if(level==='modes'){pending=null;select(e.deltaY>0?1:0)}},{capture:true,passive:false});
- addEventListener('keydown',e=>{if(inWorkspace())return;if(level==='free'){if(e.key==='Escape'&&['browse','entering'].includes(window.FIELDAtlas.state)){e.preventDefault();e.stopImmediatePropagation();menu()}return}if(level==='splash'){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();enterModes()}return}e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();if(level==='guided')menu();else if(level==='modes')splash();return}if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();select(['ArrowDown','ArrowRight'].includes(e.key)?1:0)}if((e.key==='Enter'||e.key===' ')&&e.target===document.body){e.preventDefault();request(target)}},true);
+ addEventListener('keydown',e=>{if(inWorkspace())return;if(level==='free'){if(e.key==='Escape'&&['browse','entering'].includes(window.FIELDAtlas.state)){e.preventDefault();e.stopImmediatePropagation();menu()}return}if(level==='splash'){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();enterModes()}return}e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();if(level==='guided')menu();else if(level==='modes')splash();return}if(level==='modes'&&['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();const n=['ArrowDown','ArrowRight'].includes(e.key)?1:0;select(n);ui.querySelectorAll('[data-mode]')[n].focus({preventScroll:true})}if((e.key==='Enter'||e.key===' ')&&e.target===document.body){e.preventDefault();request(target)}},true);
  addEventListener('pointerdown',e=>{if(inWorkspace())return;if(level==='free'||level==='splash'||e.target.closest('button'))return;e.stopImmediatePropagation();gesture={x:e.clientX,y:e.clientY,pointerType:e.pointerType};pointerHit(e)},true);
  addEventListener('pointerup',e=>{if(inWorkspace())return;if(level==='free'||!gesture)return;e.stopImmediatePropagation();const d=e.clientY-gesture.y,dx=e.clientX-gesture.x;if(Math.abs(d)>40||Math.abs(dx)>60){select(d<0||dx<0?1:0)}else if(hoverMode>=0)request(hoverMode);gesture=null},true);
  addEventListener('pointercancel',()=>gesture=null,true);
  addEventListener('click',e=>{if(inWorkspace())return;if(level==='splash'&&e.target.closest('#enter')){e.preventDefault();e.stopImmediatePropagation();enterModes();return}if(level==='free'&&e.target.closest('#close')&&['browse','entering'].includes(window.FIELDAtlas.state)){e.preventDefault();e.stopImmediatePropagation();menu();return}if(level!=='free'&&level!=='splash'&&e.target.closest('#space,#brand')){e.preventDefault();e.stopImmediatePropagation();if(e.target.closest('#brand'))splash()}},true);
- ui.querySelectorAll('[data-mode]').forEach((b,i)=>b.onclick=()=>request(i));back.onclick=()=>level==='modes'?splash():menu();
+ ui.querySelectorAll('[data-mode]').forEach((b,i)=>{b.onclick=()=>request(i);b.addEventListener('focus',()=>{if(document.activeElement===b&&b.matches(':focus-visible'))select(i)});});back.onclick=()=>level==='modes'?splash():menu();
  ui.hidden=true;stage.visible=false;document.body.dataset.fieldLevel='splash';
  window.FIELD_MODES=Object.freeze({menu,enterModes,splash,free:()=>{if(level==='modes')request(1)},guided:()=>{if(level==='modes')request(0)},select,getState:()=>({level,mode:target===0?'guided':'free',travel:travelMode,velocity:velocityMode,progress,hoverMode,hoverIcon,coreFlow:intelligentCore.diagnostics(),bodyScale:life.scale.toArray(),scene:host.scene.uuid,canvas:host.renderer.domElement.id,renderFrames:frameCount,sharedRenderer:true,reusedExperimentGeometry:initialSources.map((g,i)=>g===clonedSources[i]),originalParticleCounts:host.charts.map(c=>c.points.length),originalAtlas:window.FIELDAtlas.state,modelInitialized:false}),projectIcon:i=>{const p=previews[i].getWorldPosition(new T.Vector3()).project(host.camera);return[(p.x*.5+.5)*innerWidth,(.5-p.y*.5)*innerHeight]},projectMode:i=>{const g=i===0?life:freeRing,p=g.getWorldPosition(new T.Vector3()).project(host.camera);return[(p.x*.5+.5)*innerWidth,(.5-p.y*.5)*innerHeight]}});
 })();
@@ -4508,7 +4691,8 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
  const ws=()=>window.FIELD_WORKSTATION,api=()=>window.FIELD_API;
  const el=id=>document.getElementById('fg-'+id);
  let stage=0, chapter=0, c=chapters[0], baseline=null, achieved=null, targetId=null, timer=null,panel=null, message='', choice=null, prediction=null, reason=null, original=null, lastSig='', lastReading=null,sceneHandle=null,guideViewport=null;
- let switchMobile=()=>{},layoutStage=-1,savedScene=null,lastGoodPosition=null;
+ let switchMobile=()=>{},layoutStage=-1,savedScene=null,lastGoodPosition=null,exitPending=false,exitMotions=[];
+ const calmMotion=matchMedia('(prefers-reduced-motion: reduce)');
  let tutor=null;let lessonReview=null;let attempts=0,conditionsWrong=false,events=[],route=null,extraReading=null,turn=0;
  const titles=['先猜一猜','记下第一组','动手做对照','从读数找规律','解释给我听','老师的下一步','加试：换条件再测','用第三组数据作证','本关通过'];
  const unlocked=()=>{const i=chapters.findIndex((_,n)=>!passed.has(n));return i<0?chapters.length-1:i};
@@ -4620,13 +4804,15 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
  }
  function render(){
   const chap=String(chapter+1).padStart(2,'0');panel.dataset.stage=String(stage);
-  if(layoutStage!==stage){layoutStage=stage;switchMobile('task');panel.querySelector('.fg-body').scrollTop=0;}
+  const stepChanged=layoutStage!==stage;
+  if(stepChanged){layoutStage=stage;switchMobile('task');const body=panel.querySelector('.fg-body');body.scrollTop=0;delete body.dataset.stageEnter;if(!calmMotion.matches&&![0,3,4].includes(stage)){void body.offsetWidth;body.dataset.stageEnter='true';}}
   el('mobile-step').textContent=stage===8?'完成':Math.min(7,stage>=6?stage:stage+1)+'/7';
   mobileData(lastReading);
   el('step').textContent='第 '+chap+' 章 / '+(stage===8?'已通过':Math.min(7,stage>=6?stage:stage+1)+' / 7');
   el('chapter-title').textContent=c.title;
   el('chapters').innerHTML=chapters.map((v,i)=>'<option value="'+i+'"'+(i>unlocked()?' disabled':'')+(i===chapter?' selected':'')+'>'+String(i+1).padStart(2,'0')+' '+v.title+(passed.has(i)?' · 已通过':'')+'</option>').join('');
   const progress=stage>=7?stage===8?7:6:Math.min(stage,5);
+  el('road').style.setProperty('--field-route-stop',String(Math.min(6,progress)));el('road').dataset.routeDone=String(stage===8);
   el('road').innerHTML=checkpoints.map((name,i)=>'<li data-step="'+(i<progress?'done':i===progress?'current':'next')+'"'+(i===progress?' aria-current="step"':'')+'><span>'+(i<stage?'✓':String(i+1).padStart(2,'0'))+'</span>'+name+'</li>').join('');
   el('title').textContent=titles[stage];
   const isQuestion=[0,3,4].includes(stage);
@@ -4660,7 +4846,9 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   const max=Math.max(Math.abs(baseline?.value||0),Math.abs(achieved?.value||0),Math.abs(extraReading?.value||0),1e-12);
   for(const [slot,point] of [['a',baseline],['b',achieved],['c',extraReading]]){
    el(slot+'-r').textContent=point?label(point.position):'目标 '+label(slot==='a'?c.a:slot==='b'?c.b:route?.target??c.b);
-   el(slot+'-e').textContent=point?f(point.value):'—';
+   const row=el(slot+'-e').closest('.fg-sample'),newReading=point&&row.dataset.slotState!=='measured';
+   el(slot+'-e').textContent=point?f(point.value):'—';row.dataset.slotState=point?'measured':'empty';
+   if(newReading&&!calmMotion.matches)el(slot+'-e').animate([{opacity:.35,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:230,easing:'cubic-bezier(.18,.82,.26,1)'});
    el(slot+'-bar').style.width=point?String(100*Math.abs(point.value)/max)+'%':'0%';
    el(slot+'-bar').dataset.sign=point?.value<0?'negative':'positive';
   }
@@ -4698,7 +4886,18 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   if(!Number.isInteger(i)||i<0||i>unlocked())return;
   chapter=i;c=chapters[i];reset();
  }
+ function exitGuide(){
+  if(exitPending||!panel||panel.hidden)return;
+  if(calmMotion.matches){stop(true);return;}
+  exitPending=true;panel.inert=true;el('exit').disabled=true;
+  const dock=document.getElementById('field-tutor');if(dock)dock.inert=true;
+  const nodes=[panel,dock,document.getElementById('field-ahu-avatar')].filter(Boolean);
+  const motions=exitMotions=nodes.map(n=>n.animate([{opacity:1},{opacity:0}],{duration:155,easing:'cubic-bezier(.28,0,.6,1)',fill:'both'}));
+  const end=()=>{if(!exitPending||exitMotions!==motions)return;stop(true);};
+  motions[0].finished.then(end,end);setTimeout(end,210);
+ }
  function stop(goToMenu){
+  exitPending=false;for(const motion of exitMotions)motion.cancel();exitMotions=[];panel.inert=false;el('exit').disabled=false;const dock=document.getElementById('field-tutor');if(dock)dock.inert=false;
   turn++;clearInterval(timer);clearTimeout(questionTimer);timer=null;if(panel)panel.hidden=true;el('exit').hidden=true;tutor?.visible(false);sceneHandle?.refresh();
   const evidence=el('evidence');if(evidence)evidence.hidden=true;
   passed.clear();chapter=0;stage=0;c=chapters[0];baseline=null;achieved=null;extraReading=null;lastReading=null;lastSig='';original=null;targetId=null;
@@ -4824,10 +5023,10 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   exitButton.textContent='退出引导';exitButton.title='返回模式选择（Esc）';
   exitButton.setAttribute('aria-keyshortcuts','Escape');
   document.body.append(exitButton);
-  addEventListener('field:guided-exit',()=>{if(!exitButton.hidden)stop(true);});
+  addEventListener('field:guided-exit',()=>{if(!exitButton.hidden)exitGuide();});
   const evidence=document.createElement('aside');
   evidence.id='fg-evidence';evidence.hidden=true;evidence.setAttribute('aria-label','实验记录');
-  evidence.innerHTML='<h3>实验记录</h3><p class="fg-evidence-caption" id="fg-evidence-caption"></p><section class="fg-observation" aria-label="实时读数"><div><span id="fg-live-control">调整量</span><strong id="fg-live-r">—</strong><small id="fg-live-control-unit"></small></div><div><span id="fg-live-measure">测量</span><strong id="fg-live-e">—</strong><small id="fg-live-unit"></small></div></section><dl class="fg-condition"><dt>固定条件</dt><dd id="fg-condition"></dd></dl><div id="fg-samples" aria-label="两次测量"><h4>对照读数 <small id="fg-sample-unit"></small></h4><div class="fg-sample"><div><span><b>A</b> <span id="fg-a-r"></span></span><strong id="fg-a-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-a-bar"></i></div></div><div class="fg-sample"><div><span><b>B</b> <span id="fg-b-r"></span></span><strong id="fg-b-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-b-bar"></i></div></div><div class="fg-sample" id="fg-c-row" hidden><div><span><b>C</b> <span id="fg-c-r"></span></span><strong id="fg-c-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-c-bar"></i></div></div></div><dl class="fg-condition"><dt>你的预测</dt><dd id="fg-prediction">待预测</dd></dl><dl class="fg-condition fg-result" id="fg-result" hidden><dt id="fg-ratio-label">实测 B ÷ A</dt><dd id="fg-ratio">—</dd></dl>';
+  evidence.innerHTML='<h3>实验记录</h3><p class="fg-evidence-caption" id="fg-evidence-caption"></p><section class="fg-observation" aria-label="实时读数"><div><span id="fg-live-control">调整量</span><strong id="fg-live-r">—</strong><small id="fg-live-control-unit"></small></div><div><span id="fg-live-measure">测量</span><strong id="fg-live-e">—</strong><small id="fg-live-unit"></small></div></section><dl class="fg-condition"><dt>固定条件</dt><dd id="fg-condition"></dd></dl><p class="fg-record-empty">测量后，这里会出现 A、B 两组对照。</p><div id="fg-samples" aria-label="实测对照"><h4>对照读数 <small id="fg-sample-unit"></small></h4><div class="fg-sample"><div><span><b>A</b> <span id="fg-a-r"></span></span><strong id="fg-a-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-a-bar"></i></div></div><div class="fg-sample"><div><span><b>B</b> <span id="fg-b-r"></span></span><strong id="fg-b-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-b-bar"></i></div></div><div class="fg-sample" id="fg-c-row" hidden><div><span><b>C</b> <span id="fg-c-r"></span></span><strong id="fg-c-e">—</strong></div><div class="fg-meter" aria-hidden="true"><i id="fg-c-bar"></i></div></div></div><dl class="fg-condition" id="fg-prediction-line"><dt>你的预测</dt><dd id="fg-prediction">待预测</dd></dl><dl class="fg-condition fg-result" id="fg-result" hidden><dt id="fg-ratio-label">实测 B ÷ A</dt><dd id="fg-ratio">—</dd></dl>';
   evidence.insertAdjacentHTML('beforeend','<svg id="fg-plot" viewBox="0 0 260 136" role="img" hidden></svg><section id="fg-review" aria-live="polite" hidden><small id="fg-review-label"></small><h4 id="fg-review-focus"></h4><p id="fg-review-text"></p><output id="fg-review-data"></output></section>');
   panel.append(evidence);
   const sideMode=matchMedia('(min-width:1000px) and (min-height:690px)');
@@ -4838,7 +5037,12 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   panel.prepend(pocket);
   switchMobile=(name)=>{
    if(!pocketMode.matches)return;
+   const paneChanged=panel.dataset.mobilePane!==name;
    panel.dataset.mobilePane=name;
+   if(paneChanged){
+    const node=name==='journey'?journey:name==='evidence'?evidence:taskBody;
+    if(node){node.scrollTop=0;delete node.dataset.paneEnter;if(!calmMotion.matches){void node.offsetWidth;node.dataset.paneEnter='true';}}
+   }
    for(const b of pocket.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.pane===name));
    dispatchEvent(new Event('field:guide-layout'));
   };
@@ -4922,7 +5126,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   el('repeat').onclick=()=>{tutor?.activity();tutor?.follow(el('prompt').textContent);};
   el('hint').onclick=()=>{tutor?.activity();const tip=['先猜，不用马上答对。等实测完再推翻或验证。','记录当前 '+c.metric+'；第一组调整量是 '+label(c.a)+'。',c.move,'把第二组读数和第一组对照，注意大小和正负号。',c.explain,'可以继续等老师选题，也可以用规则继续。',route?.question,'记录 C 是你刚测的，核对单位和负号。',c.next][stage];tutor?.follow(tip);};
   el('write-evidence').addEventListener('input',()=>tutor?.activity());el('write-evidence').onsubmit=submitEvidence;el('use-rules').onclick=()=>startRoute(null);
-  el('restart').onclick=reset;el('exit').onclick=()=>stop(true);el('next').onclick=()=>jump(chapter+1);el('finish').onclick=()=>stop(true);el('chapters').onchange=e=>jump(Number(e.target.value));
+  el('restart').onclick=reset;el('exit').onclick=()=>exitGuide();el('next').onclick=()=>jump(chapter+1);el('finish').onclick=()=>exitGuide();el('chapters').onchange=e=>jump(Number(e.target.value));
   el('fold').onclick=()=>{const open=el('fold').getAttribute('aria-expanded')==='true';panel.dataset.compact=String(open);el('fold').setAttribute('aria-expanded',String(!open));el('fold').textContent=open?'展开引导':'收起'};
  }
  addEventListener('field:guided-request',()=>{
@@ -4939,5 +5143,78 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
  addEventListener('field:model-work',()=>{if(panel&&!panel.hidden)tutor?.status();});
  addEventListener('field:model-status',()=>{if(panel&&!panel.hidden)tutor?.status();});
  window.FIELD_GUIDE_PROGRESS=Object.freeze({state:()=>({chapter,stage,unlocked:unlocked(),passed:passed.size,baseline,achieved,extraReading,route:route?{id:route.id,target:route.target,source:route.source}:null})});
+})();
+
+(() => {
+  'use strict';
+  const ws = document.querySelector('#ws-ui');
+  if (!ws || document.getElementById('wb-polish-ready')) return;
+  const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+  const first = el('section', {id:'wb-polish-ready',className:'wb-first-action'});
+  first.setAttribute('aria-label', '入门操作');
+  first.append(el('h3', {textContent:'先做一次测量'}), el('p', {textContent:'拖动场里的探针，观察场强与距离如何一起变化。'}));
+  const action = el('button', {type:'button',textContent:'查看实时读数'});
+  const arrow = el('span', {className:'wb-action-arrow'}); arrow.setAttribute('aria-hidden','true'); action.append(arrow);
+  action.addEventListener('click', () => {
+    if(ws.classList.contains('ws-inspector-collapsed')) ws.querySelector('#ws-viewbar [data-action="collapse-right"]')?.click();
+    ws.querySelector('#ws-inspector [data-tab="measure"]').click();
+    ws.querySelector('#ws-inspector [data-tab="measure"]').focus({preventScroll:true});
+  });
+  first.append(action);
+  ws.querySelector('.ws-object-panel').after(first);
+
+  const footer = document.querySelector('#browse .browse-footer');
+  footer?.prepend(el('p', {className:'wb-atlas-hint',textContent:'选择一个实验，再聚焦查看。'}));
+  const focus = document.getElementById('focus-copy');
+  focus?.append(el('p', {className:'wb-focus-hint',textContent:'进入后可摆放电荷、拖动探针，自由测量。'}));
+
+  const sheet = document.getElementById('ws-sheet');
+  const handle = document.getElementById('ws-sheet-handle');
+  const toolbar = ws.querySelector('.ws-mobile-toolbar');
+  const addLabel = toolbar.querySelector('[data-action="picker-sources"]').lastChild;
+  const originalAddLabel = addLabel.textContent;
+  const originalHandleLabel=handle.getAttribute('aria-label');
+  const visibleTab = () => ws.querySelector('#ws-sheet .ws-tabs [aria-selected="true"]')?.dataset.tab;
+  const reflect = () => {
+    const collapsed = sheet.classList.contains('peek');
+    handle.setAttribute('aria-expanded', String(!collapsed));
+    handle.setAttribute('aria-controls', 'ws-mobile-pane');
+    handle.setAttribute('aria-label', collapsed?'展开实时读数':'调整或收起读数抽屉');
+    for (const [key, tabs] of [['mobile-measure',['measure','potential','verify','records']],['mobile-layers',['layers']]]) {
+      toolbar.querySelector('[data-action="'+key+'"]').setAttribute('aria-pressed', String(!collapsed && tabs.includes(visibleTab())));
+    }
+  };
+
+  const isFree = () => document.body.dataset.fieldLevel==='free' && ws.classList.contains('live') && document.body.dataset.fieldGuidedLesson!=='true';
+  let wasFree=false;
+  const update = () => {
+    const free = isFree();
+    if(free && !wasFree) {
+      addLabel.textContent='加对象';
+      if(ws.classList.contains('mobile')) window.FIELD_WORKSTATION?.openSheet('peek', true);
+      else if(innerWidth<1120 && !ws.querySelector('#ws-left').hidden) {
+        ws.querySelector('#ws-left [data-action="collapse-left"]').click();
+      }
+    }
+    if(!free && wasFree) {
+      addLabel.textContent=originalAddLabel;
+      handle.removeAttribute('aria-expanded');
+      handle.removeAttribute('aria-controls');
+      handle.setAttribute('aria-label',originalHandleLabel);
+      toolbar.querySelectorAll('[aria-pressed]').forEach(b => {
+        if(b.dataset.action==='mobile-measure'||b.dataset.action==='mobile-layers') b.removeAttribute('aria-pressed');
+      });
+    }
+    wasFree = free;
+    if(free) reflect();
+  };
+  const entryObserver = new MutationObserver(update);
+  entryObserver.observe(document.body,{attributes:true,attributeFilter:['class','data-field-level','data-field-guided-lesson']});
+  entryObserver.observe(ws,{attributes:true,attributeFilter:['class']});
+  const tabs = ws.querySelector('#ws-sheet .ws-tabs');
+  const observer = new MutationObserver(() => {if(isFree())reflect()});
+  observer.observe(tabs,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  observer.observe(sheet,{attributes:true,attributeFilter:['class']});
+  update();
 })();
 </script></body></html>
