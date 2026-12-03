@@ -1216,6 +1216,7 @@ let touchStart=null;
 addEventListener('touchstart',e=>{touchStart=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(touchStart===null)return;const d=touchStart-e.changedTouches[0].clientY;if(state==='browse'&&Math.abs(d)>35)choose(destination+Math.sign(d));touchStart=null},{passive:true});
 addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.isComposing||e.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))return;
  if(e.target.closest?.('button') && e.key!=='Escape')return;
  if(['ArrowDown','ArrowUp','PageDown','PageUp',' ','Escape','Enter','Home','End'].includes(e.key))e.preventDefault();
  if(e.key==='Escape'){if(state==='focus')browse();else home();return}
@@ -2494,7 +2495,7 @@ const particleLab=(()=>{
  addEventListener('pointerdown',e=>{if($('lab-context')&&!e.target.closest?.('#lab-context'))$('lab-context').hidden=true});
  addEventListener('wheel',e=>{if(!active||!e.target.closest?.('#space'))return;e.preventDefault();e.stopImmediatePropagation();zoomTarget=clamp(zoomTarget*Math.exp(-e.deltaY*.0008),.45,2.8)},{capture:true,passive:false});
  addEventListener('keydown',e=>{
-  if(!active)return;if(e.target.matches?.('input:not([type=range]),select')){if(e.key==='Escape')e.target.blur();return}
+  if(!active)return;if(e.target.closest?.('input:not([type=range]),textarea,select,[contenteditable]:not([contenteditable="false"])')){if(e.key==='Escape')e.target.blur();return}
   if(e.ctrlKey&&['z','y','d'].includes(e.key.toLowerCase())){e.preventDefault();e.stopImmediatePropagation();if(e.key.toLowerCase()==='d')$('lab-copy').click();else $(e.key.toLowerCase()==='y'||e.shiftKey?'lab-redo':'lab-undo').click();return}
   if(e.key==='Delete'){e.preventDefault();e.stopImmediatePropagation();$('lab-delete').click();return}
   if(e.code==='Space'){spaceDown=true;e.preventDefault()}
@@ -4178,7 +4179,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
  <div><strong>阿弧</strong></div></div>
  <div class="ft-status"><span class="ft-engine"></span><button class="ft-fold" type="button" aria-expanded="true" aria-controls="field-tutor-content">收起</button></div></header>
  <div id="field-tutor-content"><div class="ft-log" role="log" tabindex="0" aria-label="本章对话"></div><div class="ft-actions" aria-label="回答阿弧"></div>
- <form class="ft-form"><label class="ft-sr" for="field-tutor-input">向阿弧追问</label><input id="field-tutor-input" required maxlength="160" placeholder="问阿弧，也可以先猜一猜…" autocomplete="off"><button class="ft-send" type="submit" aria-label="发送"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></form></div>`;
+ <form class="ft-form"><label class="ft-sr" for="field-tutor-input">向阿弧追问</label><input id="field-tutor-input" required maxlength="160" enterkeyhint="send" placeholder="问阿弧，也可以先猜一猜…" autocomplete="off"><button class="ft-send" type="submit" aria-label="发送"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></form></div>`;
  document.body.append(tray);
  const $=s=>tray.querySelector(s),log=$('.ft-log'),fold=$('.ft-fold'),actions=$('.ft-actions'),content=$('#field-tutor-content'),form=$('.ft-form'),input=form.querySelector('input');
  const avatar=document.createElement('aside');
@@ -4356,6 +4357,15 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
  function select(text){activity();if(introActive)finishIntro();say(text,true);}
  function visible(x){tray.hidden=!x;avatar.hidden=!x;watch(x);refreshOrbit();if(!x){clearTimeout(speechTimer);avatar.classList.remove('ft-speaking');finishIntro(false);generation++;pending=false;tray.classList.remove('ft-busy');form.querySelector('button').disabled=false;for(const e of log.querySelectorAll('.ft-thinking'))e.remove();}else{status();requestAnimationFrame(layoutAvatar);}}
  fold.onclick=()=>{const show=content.hidden;content.hidden=!show;tray.dataset.collapsed=String(!show);activity();fold.setAttribute('aria-expanded',String(show));fold.textContent=show?'收起':'展开';dispatchEvent(new Event('field:guide-layout'));if(show)scroll();};
+ let composing=false;
+ input.addEventListener('compositionstart',()=>{composing=true;});
+ input.addEventListener('compositionend',()=>{composing=false;});
+ input.addEventListener('blur',()=>{composing=false;});
+ input.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing||composing||e.keyCode===229)return;
+  e.preventDefault();
+  if(!e.repeat&&!pending&&input.value.trim())form.requestSubmit();
+ });
  form.onsubmit=async ev=>{
   ev.preventDefault();const text=input.value.trim();if(!text||pending)return;if(introActive)finishIntro();activity();
   input.value='';say(text,true);
