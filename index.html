@@ -689,6 +689,27 @@ body[data-field-guided-lesson=true] #ws-ui:not(.mobile) #ws-viewbar{left:calc(va
  #field-guide-next[data-question=true][data-presented=false] :is(#fg-right-stack,#fg-side-companions){pointer-events:auto}
 }
 @media(prefers-reduced-motion:reduce){#fg-scene-handle:not([data-drag=true]){animation:none}}
+
+/* Right-hand chapter selector and seven-step rail, without an enclosing panel. */
+@media(min-width:1000px) and (min-height:690px){
+ #fg-right-stack{gap:16px}
+ #field-guide-next #fg-journey{background:none;border:0;border-radius:0;box-shadow:none;padding:0 12px 2px;min-width:0}
+ #fg-journey h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;white-space:nowrap}
+ #field-guide-next #fg-journey .fg-chapter-select{display:block;border-bottom:1px solid #3b555d;font-size:0}
+ #field-guide-next #fg-journey #fg-chapters{display:block;min-height:36px;padding:4px 9px 7px 0;border:0;border-radius:0;background:transparent;font-size:13px;color:#e0f3ef;font-weight:650}
+ #field-guide-next #fg-journey #fg-chapters option{background:#131f27}
+ #field-guide-next #fg-journey #fg-road{position:relative;isolation:isolate;margin:7px 0 10px;gap:0}
+ #fg-journey #fg-road::before{content:"";position:absolute;z-index:-1;top:14px;bottom:14px;left:5px;border-left:1px solid #39545c}
+ #fg-journey #fg-road li{display:grid;grid-template-columns:11px minmax(0,1fr);gap:10px;align-items:center;min-height:29px;padding:2px 0;background:none}
+ #fg-journey #fg-road li::before{content:"";width:7px;height:7px;justify-self:center;border-radius:50%;background:#0a1218;border:1px solid #759095}
+ #fg-journey #fg-road li span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #fg-journey #fg-road li[data-step=done]::before{background:#6daba6;border-color:#6daba6}
+ #fg-journey #fg-road li[data-step=current]{background:none;box-shadow:none;color:#dbfff7;font-weight:680}
+ #fg-journey #fg-road li[data-step=current]::before{background:#acf0df;border-color:#acf0df;box-shadow:0 0 0 3px #91dacc28}
+ #field-guide-next #fg-journey header{margin:0;padding:0;min-height:29px;background:none;border:0}
+ #field-guide-next #fg-journey header button{background:none;border-color:transparent;color:#adc4c9}
+ #field-guide-next #fg-journey header button:is(:hover,:focus-visible){border-color:#608d8a;color:#e4f7f4}
+}
 </style></head>
 <body>
 <div id="particle-stage"><iframe id="particle" title="已封存的三维薄膜视觉模块" tabindex="-1"></iframe></div>
@@ -4676,7 +4697,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   function arrangeSides(){
    if(sideMode.matches){
     if(!stack.isConnected)panel.append(stack);
-    stack.append(evidence,journey);journey.append(mainHeader,chapterPicker,road);
+    stack.append(evidence,journey);journey.append(chapterPicker,road,mainHeader);
    }else{
     panel.prepend(mainHeader);taskBody.prepend(chapterPicker,road);panel.append(evidence);stack.remove();
    }
