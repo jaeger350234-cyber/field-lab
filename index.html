@@ -4020,6 +4020,25 @@ const FIELD_TUTOR_REVIEW=(()=>{
   {conflict:/电势是矢量|电势.{0,6}(?:为零|到零).{0,10}(?:没有电场|电场.{0,3}(?<!不)为零)|电势.{0,10}(?:不能取负|总是正)/,mechanism:/正负.{0,10}(?:抵消|相消|贡献)|标量|代数和|负电势.{0,5}占优/,prompt:'把正负电荷各自的电势贡献相加。经过零点时，场强一定为零吗？'}
  ];
  const clean=s=>String(s??'').normalize('NFKC').trim().slice(0,220);
+ // The numerical entry and measured comparison have already been checked.
+ // Here, accept a short observation or a physical idea in everyday language.
+ const observations=[
+  /(?:越远|离得远).{0,12}(?:越弱|越小|变弱|变小)|场强.{0,8}(?:变弱|减弱)|平方的倒数/,
+  /电势.{0,12}(?:抵消|为零|是零|没变|还是0|还是零)|(?:电场|场强).{0,10}(?:还有|仍有|不为零|不等于零|不为0)/,
+  /(?:离开|偏离)(?:圆心|中心).{0,14}(?:增强|变强|变大)|(?:离得远|越远|远一点).{0,10}(?:变弱|变小|越小|越弱)|不(?:会)?一直(?:增强|变大)/,
+  /(?:角度|转动|倾斜).{0,16}(?:通量|穿过|变小)|通量.{0,10}(?:一半|减半|随角度)|面积.{0,6}(?:没变|不变)/,
+  /(?:电荷|球壳).{0,10}(?:在里面|在外面|包住|包不住|没包住)|通量.{0,8}(?:没变|不变|为零|变成零)/,
+  /(?:越远|离得远).{0,10}(?:越弱|越小|变弱|变小)|(?:场强|电场).{0,8}(?:变弱|减弱)|随距离变小/,
+  /(?:电势|电位|\bV\b).{0,10}(?:抵消|相消|为零|到零|变成零|等于0|是零|没了|变正|变负).{0,18}(?:还有|仍有|有电场|电场不|场强不|E不)|(?:正负|两边).{0,6}(?:抵消|相消)|靠近正电荷.{0,12}(?:更正|变正|电势更高)|电势.{0,8}(?:有正有负|从负到正)/i
+ ];
+ function shortComparison(t,ch){
+  const measuredQuantity=[/^(?:场强|电场强度)/,/^(?:场强|电场强度)/,/^(?:场强|电场强度)/,/^(?:电通量|通量)/,/^(?:净电通量|净通量|电通量|通量)/,/^(?:场强|电场强度)/,/^(?:电势|电位)/][ch];
+  const s=t.replace(/[\p{P}\s]/gu,'').replace(/^(?:我发现|我看到|这次测到|测出来)/,'').replace(/^(?:记录[Cc]|[Cc](?:组|点)?)(?:的)?/,'').replace(/^(?:这次的|这组的)?(?:读数|数值|两组(?:的)?读数|两组)?/,'').replace(measuredQuantity,'').replace(/^(?:比之前|比刚才|比原来|比对照组)/,'');
+  if(/^(?:差不多|接近|一样|没变|变化不大|基本不变|相差不大)(?:了|一些)?$/.test(s))return 'equal';
+  if(/^(?:更大|更高|变大|变高|升高|增大|增多|增加|上升|大了一些|大一点)(?:了|一些|一点)?$/.test(s))return 'greater';
+  if(/^(?:更小|更低|变小|变低|降低|减小|减少|下降|小了一些|小一点)(?:了|一些|一点)?$/.test(s))return 'less';
+  return null;
+ }
  const groupMentions={
   A:/(?:\bA\b|A组|A点|第一组|第1组|组A|对照A)/i,
   B:/(?:\bB\b|B组|B点|第二组|第2组|组B|对照B)/i,
@@ -4037,12 +4056,15 @@ const FIELD_TUTOR_REVIEW=(()=>{
  }
  function review(ch,text,field){
   const t=clean(text),r=rubric[ch];
-  const evidence=measuredEvidence(t,field);
-  const contradiction=r.conflict.test(t)&&!/(?:我原以为|并不意味着|不能说明|而不是|错误的是|不等于)/.test(t);
+  const says=shortComparison(t,ch);
+  const evidence=measuredEvidence(t,field)||!!field?.relation;
+  const contradiction=(!!says&&!!field?.relation&&says!==field.relation)||(r.conflict.test(t)&&!/(?:我原以为|并不意味着|不能说明|而不是|不是没有|错误的是|不等于)/.test(t));
   const mechanism=r.mechanism.test(t);
-  const evidencePrompt=field?.slot?'这题比较 C 和 '+field.slot+'。写出这两组，或引用它们的实测值，再说你观察到了什么。':'请引用两次实际测量来支持你的解释。';
-  const focus=contradiction?'误解待复测':!evidence?'补上测量证据':!mechanism?'补上物理原因':'解释有据';
-  return {focus,evidence,mechanism,contradiction,evidencePrompt,prompt:r.prompt,report:field?.slot?'C = '+field.value.toFixed(2)+'；'+field.slot+' = '+field.ref.toFixed(2):''};
+  const onTopic=!!says||mechanism||observations[ch].test(t)||measuredEvidence(t,field)&&/(?:较|增|减|同|大|小|高|低|反比|相近|接近|不变|抵消|相加|变强|变弱|为零)/.test(t);
+  const evidencePrompt='用你自己的话说一个看到的现象就行，不用再写组名、数字或公式。';
+  const focus=contradiction?'现象和解释还没对上':!onTopic?'再说一个观察':!mechanism?'抓到了实测现象':'解释有据';
+  const prompt=says&&contradiction?'这句话里的变化方向和刚才选的实测关系相反，再看一下读数。':r.prompt;
+  return {focus,evidence,mechanism,contradiction,onTopic,evidencePrompt,prompt,report:field?.slot?'C = '+field.value.toFixed(2)+'；'+field.slot+' = '+field.ref.toFixed(2):''};
  }
  return Object.freeze({review});
 })();
@@ -4527,7 +4549,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   ()=> ''
  ];
  const taskLead=[
-  '先选一个猜想，不用计算。','看右侧实时读数，再点「记录读数」。','拖动场景里的控制点，沿标记做第二次测量。','先比较 A 和 B，再选符合实测的现象。','选出能解释这两组读数的原因。','阿弧正在根据你的作答选复测。','跟着场景里的目标标记，测出第三组。','把 C 的实测数值和比较结果写下来。','本章已经完成，可以进入下一章。'
+  '先选一个猜想，不用计算。','看右侧实时读数，再点「记录读数」。','拖动场景里的控制点，沿标记做第二次测量。','先比较 A 和 B，再选符合实测的现象。','选出能解释这两组读数的原因。','阿弧正在根据你的作答选复测。','跟着场景里的目标标记，测出第三组。','核对 C 的读数，再用一句话说你的发现。','本章已经完成，可以进入下一章。'
  ];
  const lookNotes=[
   '现在先预测。等阿弧请你测量，再从实时读数开始。','实时读数是探针此刻测到的值。点一次记录，才会存为 A。','只调整一个量。到达标记后，B 会自动记下，A 不会变。','A 和 B 是两次存下的读数。先比较大小和正负号，不用看实时值。','看哪一项变了、哪一项固定。用这两个条件排除不符合的原因。','A 和 B 已保留。下一次会用新的条件检验同一个现象。','看实时读数；到达新的目标标记后，第三组会存为 C。','C 要用实测数值。填数字时别漏掉负号，再和指定的一组作比较。','对照曲线和阿弧的反馈，看看最后一组有没有支持你的解释。'
@@ -4605,7 +4627,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
    achieved=m;stage=3;message='两组数据齐了。先让读数回答，不急着套公式。';el('help').textContent='';render();sceneHandle?.refresh();el('quiz').querySelector('button')?.focus();return;
   }
   if(stage===6&&adaptive.measurementFits(c,route,baseline,achieved,m)){
-   extraReading=m;stage=7;message='第三次测量有效。请引用记录 C 的读数，再用两组数据说明原因。';el('help').textContent='';render();sceneHandle?.refresh();if(panel.dataset.mobileLayout!=='true')el('evidence-number').focus();
+   extraReading=m;stage=7;message='第三次测到了。核对读数后，用自己的话说一句你看到了什么。';el('help').textContent='';render();sceneHandle?.refresh();if(panel.dataset.mobileLayout!=='true')el('evidence-number').focus();
   }
  }
  let presentedStage=-1,questionTimer=0;
@@ -4647,7 +4669,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
    item.dataset.state=i<pathStep?'done':i===pathStep?'now':'later';
    if(i===pathStep)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
   }
-  el('prompt').textContent=[c.predict,'先把读数点放在 '+label(c.a)+'，记录第一组对照。'+c.setting+'。',c.move+' 可以直接拖场景里的控制点，也可以用微调滑杆。','对照 A 和 B 两次实测，实际发生了什么？','现象判断正确。哪个原因能解释你测到的结果？','我在看你刚才的读数和判断，选一个更有用的复测。',route?.question||'按场景标记完成复测。','填第三组实测数值，不要抄理论值。再说一句你依据哪些读数得出结论。',route?.claim||c.explain][stage];el('feedback').textContent=message;
+  el('prompt').textContent=[c.predict,'先把读数点放在 '+label(c.a)+'，记录第一组对照。'+c.setting+'。',c.move+' 可以直接拖场景里的控制点，也可以用微调滑杆。','对照 A 和 B 两次实测，实际发生了什么？','现象判断正确。哪个原因能解释你测到的结果？','我在看你刚才的读数和判断，选一个更有用的复测。',route?.question||'按场景标记完成复测。','填 C 的实测值，选出实测关系，再说一句你的发现。不用重复写数字或组名。',route?.claim||c.explain][stage];el('feedback').textContent=message;
   el('capture').hidden=stage!==1;el('repair-scene').hidden=true;el('controls').hidden=!moving();el('write-evidence').hidden=stage!==7;el('relation-ref').textContent=route?.compare==='b'?'B':'A';el('use-rules').hidden=stage!==5;el('quiz').hidden=![0,3].includes(stage);el('reason').hidden=stage!==4;
   el('quiz').innerHTML=optionButtons(c.options,'ratio');el('reason').innerHTML=optionButtons(c.reasons,'reason');
   el('condition').textContent=c.setting;
@@ -4735,7 +4757,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   const current=reading(),sample=current?'现在的'+c.metric+'是 '+f(current.value)+' '+c.unit+'。':'这时还没有有效读数。';
   const A=baseline?'A 是 '+f(baseline.value)+' '+c.unit+'。':sample;
   const B=achieved?'B 是 '+f(achieved.value)+' '+c.unit+'。':'第二组还没测，我们先留着这个问题。';
-  const act=[c.predict,'先记 A 组。确认'+c.axisLabel+'是 '+label(c.a)+'，再点「记录读数」。',c.move,'先看看 A 和 B，大小或符号有变化吗？','想想我们刚才只改了哪个量。哪个原因能解释读数？','我们换个条件，把刚才的猜想再验一次。',route?.question,'抄下 C 的读数，再告诉我它和哪一组可以对照。',c.next][stage];
+  const act=[c.predict,'先记 A 组。确认'+c.axisLabel+'是 '+label(c.a)+'，再点「记录读数」。',c.move,'先看看 A 和 B，大小或符号有变化吗？','想想我们刚才只改了哪个量。哪个原因能解释读数？','我们换个条件，把刚才的猜想再验一次。',route?.question,'填好 C 的读数，选出比较结果。最后用自己的话说一个发现就行。',c.next][stage];
   const data=stage<2?sample:stage<4?A+B:A+B+(extraReading?'C 是 '+f(extraReading.value)+' '+c.unit+'。':'');
   const concept=stage>=5?c.explain:'先让「'+c.setting+'」保持不变。只动'+c.axisLabel+'，看看'+c.metric+'会怎么变。';
   const warm=x=>greeted?'你好呀。'+x:x;
@@ -4773,21 +4795,20 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
    message='对照组是 '+(rel?.slot||'A')+'，比较 '+f(rel?.ref)+' 和 '+f(extraReading.value)+' '+c.unit+' 的实际大小和符号。';render();return;
   }
   const student=el('evidence-why').value.trim();
-  if(student.length<8||new Set(student.replace(/[^\p{L}\p{N}]/gu,'')).size<5){message='再写一句完整的解释：比较哪两组，哪一个量变了？';render();return;}
   const base=FIELD_TUTOR_REVIEW.review(chapter,student,rel),nonce=turn;
   lessonReview={...base,source:'local-rule'};
   if(base.contradiction){
-   message='读数核对通过，文字解释里还有一个矛盾。看实验记录里的反馈，改写后再核对。';render();
+   message='读数没问题，但这句话和观察到的现象对不上。看一下提示，换句话试试。';render();
    if(window.FIELD_MODEL?.getState().ready)void window.FIELD_MODEL.review(context({studentExplanation:student}),base).then(x=>{
     if(turn===nonce&&stage===7&&el('evidence-why').value.trim()===student){lessonReview={...base,advice:x.advice,source:'model'};drawReview();}
    }).catch(()=>{});
    return;
   }
-  if(!base.evidence){
+  if(!base.onTopic){
    message=base.evidencePrompt;el('help').textContent=base.evidencePrompt;render();el('evidence-why').focus();return;
   }
   stage=8;
-  message=(prediction===c.answer?'实测支持了开头的预测。':'你用实测修正了开头的预测。')+' 第 C 组读数和你的解释都核对完了。'+(!base.mechanism?' 读数依据有了，再想想是什么物理原因。':'');
+  message=(prediction===c.answer?'实测支持了开头的预测。':'你用实测修正了开头的预测。')+' 读数和你的观察都对上了。'+(!base.mechanism?' 有余力的话，可以想想为什么。':'');
   passed.add(chapter);
   el('help').textContent='';render();(el('next').hidden?el('finish'):el('next')).focus();
   if(window.FIELD_MODEL?.getState().ready)void window.FIELD_MODEL.review(context({studentExplanation:student}),base).then(x=>{
@@ -4817,7 +4838,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
  }
  function setup(){
   panel=document.createElement('aside');panel.id='field-guide-next';panel.hidden=true;panel.setAttribute('aria-label','阿弧发布的实验任务');
-  panel.innerHTML='<header><small id="fg-step"></small><div class="fg-row" style="margin:0"><button type="button" id="fg-fold" aria-expanded="true">收起</button></div></header><div class="fg-body"><label class="fg-chapter-select">章节 <select id="fg-chapters" aria-label="选择已解锁章节"></select></label><p id="fg-chapter-title"></p><ol id="fg-road" aria-label="本关进度"></ol><div class="fg-task-meta"><span id="fg-task-label" class="fg-task-label">现在做什么</span><button id="fg-repeat" class="fg-repeat" type="button">重听这步</button></div><h2 id="fg-title"></h2><p id="fg-question-copy" hidden></p><p id="fg-now-lead"></p><output id="fg-mobile-data"></output><p id="fg-prompt" class="fg-sr"></p><p id="fg-cue"></p><p id="fg-branch"></p><p id="fg-branch-focus"></p><form id="fg-write-evidence" hidden><label>记录 C 数值 <input id="fg-evidence-number" placeholder="含正负号，不写单位" inputmode="decimal" required></label><fieldset id="fg-relation"><legend>比较记录 C 和 <span id="fg-relation-ref">A</span></legend><div class="fg-relation-choices"><label><input type="radio" name="measuredRelation" value="greater" required> C 较大</label><label><input type="radio" name="measuredRelation" value="equal"> 两组接近</label><label><input type="radio" name="measuredRelation" value="less"> C 较小</label></div></fieldset><label>我依据哪组数据、看到了什么 <textarea id="fg-evidence-why" maxlength="200" rows="3" required></textarea></label><button data-main type="submit">核对证据</button></form><div class="fg-control" id="fg-controls" hidden><label id="fg-control-label" for="fg-move">调整量</label><input id="fg-move" type="range" min="0.6" max="2.6" step=".02" value="1"><output class="fg-number" id="fg-position" for="fg-move"></output></div><div class="fg-row" id="fg-quiz" hidden aria-label="选择现象"></div><div id="fg-reason" class="fg-reasons" hidden aria-label="选择原因"></div><div class="fg-row"><button type="button" id="fg-capture" data-main>记录读数</button><button type="button" id="fg-repair-scene" data-main hidden>恢复测量条件</button><button type="button" id="fg-hint">提示</button><button type="button" id="fg-use-rules" hidden>用规则继续</button><button type="button" id="fg-restart" hidden>重来本关</button><button type="button" id="fg-next" data-main hidden>进入下一章</button><button type="button" id="fg-finish" data-main hidden>结束本轮</button></div><p id="fg-feedback" role="status"></p><p class="fg-help" id="fg-help"></p></div>';
+  panel.innerHTML='<header><small id="fg-step"></small><div class="fg-row" style="margin:0"><button type="button" id="fg-fold" aria-expanded="true">收起</button></div></header><div class="fg-body"><label class="fg-chapter-select">章节 <select id="fg-chapters" aria-label="选择已解锁章节"></select></label><p id="fg-chapter-title"></p><ol id="fg-road" aria-label="本关进度"></ol><div class="fg-task-meta"><span id="fg-task-label" class="fg-task-label">现在做什么</span><button id="fg-repeat" class="fg-repeat" type="button">重听这步</button></div><h2 id="fg-title"></h2><p id="fg-question-copy" hidden></p><p id="fg-now-lead"></p><output id="fg-mobile-data"></output><p id="fg-prompt" class="fg-sr"></p><p id="fg-cue"></p><p id="fg-branch"></p><p id="fg-branch-focus"></p><form id="fg-write-evidence" hidden><label>记录 C 数值 <input id="fg-evidence-number" placeholder="含正负号，不写单位" inputmode="decimal" required></label><fieldset id="fg-relation"><legend>比较记录 C 和 <span id="fg-relation-ref">A</span></legend><div class="fg-relation-choices"><label><input type="radio" name="measuredRelation" value="greater" required> C 较大</label><label><input type="radio" name="measuredRelation" value="equal"> 两组接近</label><label><input type="radio" name="measuredRelation" value="less"> C 较小</label></div></fieldset><label>用自己的话说一句发现 <textarea id="fg-evidence-why" placeholder="不用再写组名、数值或公式" maxlength="200" rows="3" required></textarea></label><button data-main type="submit">核对证据</button></form><div class="fg-control" id="fg-controls" hidden><label id="fg-control-label" for="fg-move">调整量</label><input id="fg-move" type="range" min="0.6" max="2.6" step=".02" value="1"><output class="fg-number" id="fg-position" for="fg-move"></output></div><div class="fg-row" id="fg-quiz" hidden aria-label="选择现象"></div><div id="fg-reason" class="fg-reasons" hidden aria-label="选择原因"></div><div class="fg-row"><button type="button" id="fg-capture" data-main>记录读数</button><button type="button" id="fg-repair-scene" data-main hidden>恢复测量条件</button><button type="button" id="fg-hint">提示</button><button type="button" id="fg-use-rules" hidden>用规则继续</button><button type="button" id="fg-restart" hidden>重来本关</button><button type="button" id="fg-next" data-main hidden>进入下一章</button><button type="button" id="fg-finish" data-main hidden>结束本轮</button></div><p id="fg-feedback" role="status"></p><p class="fg-help" id="fg-help"></p></div>';
   document.body.append(panel);
   const exitButton=document.createElement('button');
   exitButton.type='button';exitButton.id='fg-exit';exitButton.hidden=true;
