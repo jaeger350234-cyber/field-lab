@@ -466,6 +466,60 @@ body[data-field-guided-lesson=true] #ws-ui:not(.mobile) #ws-viewbar{left:calc(va
  #field-guide-next:is([data-stage="2"],[data-stage="6"]) .fg-body{padding-block:4px}
  #field-guide-next:is([data-stage="2"],[data-stage="6"]) #fg-controls{margin-top:1px}
 }
+
+/* Teaching takes the center of the lower stage; the experiment above stays operable. */
+#field-tutor .ft-actions .ft-go{color:#aee9e0;font-weight:660}
+#field-tutor .ft-actions .ft-go:hover{color:#edfdf9}
+#field-tutor .ft-form:focus-within{box-shadow:0 0 0 1px #74c9c9}
+@media(min-width:760px) and (any-pointer:fine), (min-width:980px){
+ #field-tutor{--ft-portrait:132px;left:50%;right:auto;transform:translateX(-50%);width:clamp(510px,58vw,860px);bottom:19px}
+ #field-tutor .ft-head{height:22px;min-height:22px;padding:0}
+ #field-tutor[data-collapsed=true] .ft-head{height:76px}
+ #field-tutor .ft-fold{font-size:12px}
+ #field-tutor-content{margin-left:var(--ft-portrait)}
+ #field-tutor .ft-log{height:clamp(86px,14dvh,134px);gap:7px;padding-inline:3px}
+ #field-tutor .ft-message{max-width:min(94%,48ch);font-size:clamp(14px,1.18vw,17px);line-height:1.5;padding:8px 13px}
+ #field-tutor .ft-leaving{left:3px}
+ #field-tutor .ft-student.ft-leaving{right:3px}
+ #field-tutor .ft-actions{padding:3px 3px 4px}
+ #field-tutor .ft-actions .ft-go{min-height:28px;padding:1px 11px;background:#13292d;font-size:13px;box-shadow:inset 0 0 0 1px #4a777a60}
+ #field-tutor .ft-form{margin:3px 0 0;padding:3px 4px 3px 10px}
+ #field-tutor .ft-form input{font-size:15px}
+ #field-tutor .ft-form .ft-send{width:39px;height:39px}
+ #field-ahu-avatar[data-placement=dock]{width:var(--ft-avatar-width,121px);max-width:none;display:grid;justify-items:center;text-align:center;gap:1px;isolation:isolate}
+ #field-ahu-avatar[data-placement=dock]::before{content:"";position:absolute;z-index:-1;inset:-12px -10px 5px;background:radial-gradient(ellipse at 50% 50%,#2d777845,transparent 70%);pointer-events:none}
+ #field-ahu-avatar[data-placement=dock] .ft-face{width:clamp(72px,9vw,129px);height:auto;aspect-ratio:1}
+ #field-ahu-avatar[data-placement=dock] strong{font-size:20px;font-weight:700}
+ #field-ahu-avatar[data-placement=dock] p{font-size:11px}
+ body:has(#field-tutor[data-collapsed=true]) #field-ahu-avatar[data-placement=dock] .ft-face{width:48px}
+ body:has(#field-tutor[data-collapsed=true]) #field-ahu-avatar[data-placement=dock]{width:220px;display:flex;text-align:left;gap:6px}
+ #field-guide-next #fg-evidence{max-height:max(106px,calc(100dvh - 113px - var(--ft-visible-height,210px)))}
+}
+@media(min-width:1080px){
+ #field-tutor{--ft-portrait:174px}
+ #field-ahu-avatar[data-placement=dock]{width:153px}
+}
+@media(max-height:690px) and (min-width:760px) and (any-pointer:fine), (max-height:690px) and (min-width:980px){
+ #field-tutor .ft-log{height:91px}
+ #field-ahu-avatar[data-placement=dock] .ft-face{width:85px}
+ #field-tutor .ft-message{font-size:14px;padding-block:6px}
+}
+@media(max-width:759px),(max-width:979px) and (pointer:coarse) and (not (any-pointer:fine)) and (not (any-hover:hover)){
+ #field-tutor .ft-head{height:48px}
+ #field-ahu-avatar[data-placement=dock] .ft-face{width:48px;height:48px}
+ #field-ahu-avatar[data-placement=dock] strong{font-size:15px}
+ #field-tutor .ft-actions .ft-go{padding:0 7px;background:#13292d}
+}
+@media(max-height:690px) and (min-width:760px) and (any-pointer:fine), (max-height:690px) and (min-width:980px){
+ #fg-evidence .fg-evidence-caption,#fg-evidence #fg-plot{display:none}
+ #fg-evidence h3{font-size:17px;margin-bottom:6px}
+ #fg-evidence .fg-observation{gap:4px}
+ #fg-evidence .fg-observation small{display:inline}
+ #fg-evidence .fg-condition{margin:5px 0;padding-block:3px}
+ #fg-evidence #fg-samples{margin-block:5px;padding-top:4px}
+ #fg-evidence #fg-samples h4{margin-block:0 3px}
+ #fg-evidence .fg-sample{margin-bottom:3px}
+}
 </style></head>
 <body>
 <div id="particle-stage"><iframe id="particle" title="已封存的三维薄膜视觉模块" tabindex="-1"></iframe></div>
@@ -2585,7 +2639,7 @@ camera.position.lerpVectors(atlasPos,poseCamera.position,blend);camera.quaternio
     const t=tutor&&!tutor.hidden?tutor.getBoundingClientRect():null;
     document.documentElement.style.setProperty('--ft-visible-height',Math.ceil(t?.height||0)+'px');
     if(mobile){const top=69,bottom=dock?.getBoundingClientRect().top??h*.62;Object.assign(targetRect,{x:8,y:top,w:innerWidth-16,h:Math.max(76,bottom-top-gap)});el('ws-viewbar').style.right='12px'}
-    else{const l=(dock?.getBoundingClientRect().right??334)+gap,r=(document.getElementById('fg-evidence')?.getBoundingClientRect().width||0)+34;Object.assign(targetRect,{x:l,y:76,w:Math.max(150,innerWidth-l-r),h:Math.max(100,h-92)});el('ws-viewbar').style.right='auto'}
+    else{const l=(dock?.getBoundingClientRect().right??334)+gap,r=(document.getElementById('fg-evidence')?.getBoundingClientRect().width||0)+34;Object.assign(targetRect,{x:l,y:76,w:Math.max(150,innerWidth-l-r),h:Math.max(100,(t?.top??h-16)-88)});el('ws-viewbar').style.right='auto'}
     return;
    }
    if(!mobile){const l=leftClosed?18:268,r=rightClosed?18:338;Object.assign(targetRect,{x:l,y:78,w:Math.max(150,innerWidth-l-r),h:Math.max(80,h-178)})}
@@ -3978,9 +4032,9 @@ function createFieldTutor({ask, hint, state, focusTask}){
   const s=state();
   const [mode,label]=pending||s?.working?[pending?'thinking':'working',pending?'正在想怎么回答':'正在核对实验']:
     performance.now()<sparkUntil?['celebrate',currentStage===8?'本关完成':'准备好啦']:
-    s?.status==='loading'?['loading','本地模型准备中']:
+    s?.status==='loading'?['loading','正在热身，实验可以继续']:
     currentStage===2||currentStage===6?['measuring','在等你的实测']:
-    s?.ready?['ready','本地模型就绪']:['ready','课程引导中'];
+    s?.ready?['ready','随时可以问我']:['ready','陪你做实验'];
   if(avatar.dataset.mood!==mode)avatar.dataset.mood=mode;
   if(stateText.textContent!==label)stateText.textContent=label;
  }
