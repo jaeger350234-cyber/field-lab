@@ -178,6 +178,9 @@ body[data-field-guided-lesson=true]:has(#fg-scene-guide:not([hidden])) #ws-ui .f
 #fg-write-evidence :is(input,textarea){width:100%;box-sizing:border-box;padding:7px;border:1px solid #515458;border-radius:3px;background:#202224;color:#f4f7fb;font:inherit}
 #fg-write-evidence :is(input,textarea):focus-visible{outline:2px solid #cccfd3;outline-offset:2px}
 #fg-write-evidence button{justify-self:start}
+#fg-evidence-feedback:not([hidden]){display:block;margin:0;padding:9px 10px;border-left:2px solid #e5b77c;border-radius:4px;background:#2b251e;color:#f7dfbd;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#fg-write-evidence :is(input,textarea)[aria-invalid=true],#fg-write-evidence #fg-relation[aria-invalid=true] .fg-relation-choices label{border-color:#e5b77c}
+#fg-write-evidence :is(input,textarea)[aria-invalid=true]{scroll-margin-block:12px}
 #fg-evidence #fg-c-row .fg-meter i{background:#f4c795}
 #fg-evidence #fg-c-row [data-sign=negative]{background:#b8b5e4}
 @media(max-width:759px),(max-width:979px) and (pointer:coarse) and (not (any-pointer:fine)) and (not (any-hover:hover)){#fg-evidence #fg-samples{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -4670,7 +4673,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
    if(i===pathStep)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
   }
   el('prompt').textContent=[c.predict,'先把读数点放在 '+label(c.a)+'，记录第一组对照。'+c.setting+'。',c.move+' 可以直接拖场景里的控制点，也可以用微调滑杆。','对照 A 和 B 两次实测，实际发生了什么？','现象判断正确。哪个原因能解释你测到的结果？','我在看你刚才的读数和判断，选一个更有用的复测。',route?.question||'按场景标记完成复测。','填 C 的实测值，选出实测关系，再说一句你的发现。不用重复写数字或组名。',route?.claim||c.explain][stage];el('feedback').textContent=message;
-  el('capture').hidden=stage!==1;el('repair-scene').hidden=true;el('controls').hidden=!moving();el('write-evidence').hidden=stage!==7;el('relation-ref').textContent=route?.compare==='b'?'B':'A';el('use-rules').hidden=stage!==5;el('quiz').hidden=![0,3].includes(stage);el('reason').hidden=stage!==4;
+  el('capture').hidden=stage!==1;el('repair-scene').hidden=true;el('controls').hidden=!moving();el('write-evidence').hidden=stage!==7;if(stage!==7)clearEvidenceError();el('relation-ref').textContent=route?.compare==='b'?'B':'A';el('use-rules').hidden=stage!==5;el('quiz').hidden=![0,3].includes(stage);el('reason').hidden=stage!==4;
   el('quiz').innerHTML=optionButtons(c.options,'ratio');el('reason').innerHTML=optionButtons(c.reasons,'reason');
   el('condition').textContent=c.setting;
   el('live-control').textContent=c.axisLabel;el('live-control-unit').textContent=c.scale;el('live-measure').textContent=c.metric;el('live-unit').textContent=c.unit;el('sample-unit').textContent=c.unit;
@@ -4786,26 +4789,44 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   try{const choice=await window.FIELD_MODEL.decide(context(),options);startRoute(choice,nonce);}
   catch{startRoute(null,nonce);}
  }
+ function clearEvidenceError(){
+  const status=el('evidence-feedback');
+  status.hidden=true;status.textContent='';
+  for(const id of ['evidence-number','relation','evidence-why']){
+   el(id).removeAttribute('aria-invalid');el(id).removeAttribute('aria-describedby');
+  }
+ }
+ function reportEvidenceError(field,text){
+  message=text;el('help').textContent='';render();
+  const input=el(field);
+  const status=el('evidence-feedback');
+  input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby',status.id);
+  status.hidden=false;status.textContent=text;
+  (field==='relation'?input.querySelector('input:checked')||input.querySelector('input'):input).focus({preventScroll:true});
+  status.scrollIntoView({block:'nearest'});
+ }
  function submitEvidence(e){
   e.preventDefault();tutor?.activity();if(stage!==7||!extraReading)return;
+  clearEvidenceError();
   const validation=adaptive.evidence(el('evidence-number').value,extraReading);
-  if(!validation.ok){message=validation.reason==='number'?'请输入记录 C 的数字，可以带负号，不要写单位。':'这个数字不是记录 C 的读数。检查你是否抄成 A、B，或者漏了负号。';render();return;}
+  if(!validation.ok){reportEvidenceError('evidence-number',validation.reason==='number'?'请输入记录 C 的数字，可以带负号，不要写单位。':'C 的读数填错了。请核对记录 C，注意正负号。');return;}
   const rel=adaptive.compare(route,baseline,achieved,extraReading), selected=new FormData(el('write-evidence')).get('measuredRelation');
   if(!rel||selected!==rel.relation){
-   message='对照组是 '+(rel?.slot||'A')+'，比较 '+f(rel?.ref)+' 和 '+f(extraReading.value)+' '+c.unit+' 的实际大小和符号。';render();return;
+   reportEvidenceError('relation',rel?(selected?'大小关系选错了。':'请先选择大小关系。')+' '+rel.slot+' = '+f(rel.ref)+'，C = '+f(extraReading.value)+' '+c.unit+'。注意比较带正负号的读数。':'暂时没有对照读数。请先查看实验记录。');return;
   }
   const student=el('evidence-why').value.trim();
+  if(!student){reportEvidenceError('evidence-why','请先用自己的话写一句你看到的变化。');return;}
   const base=FIELD_TUTOR_REVIEW.review(chapter,student,rel),nonce=turn;
   lessonReview={...base,source:'local-rule'};
   if(base.contradiction){
-   message='读数没问题，但这句话和观察到的现象对不上。看一下提示，换句话试试。';render();
+   reportEvidenceError('evidence-why','读数没问题，但这句话和实际观察对不上。请按读数说说你看到的变化。');
    if(window.FIELD_MODEL?.getState().ready)void window.FIELD_MODEL.review(context({studentExplanation:student}),base).then(x=>{
     if(turn===nonce&&stage===7&&el('evidence-why').value.trim()===student){lessonReview={...base,advice:x.advice,source:'model'};drawReview();}
    }).catch(()=>{});
    return;
   }
   if(!base.onTopic){
-   message=base.evidencePrompt;el('help').textContent=base.evidencePrompt;render();el('evidence-why').focus();return;
+   reportEvidenceError('evidence-why',base.evidencePrompt);return;
   }
   stage=8;
   message=(prediction===c.answer?'实测支持了开头的预测。':'你用实测修正了开头的预测。')+' 读数和你的观察都对上了。'+(!base.mechanism?' 有余力的话，可以想想为什么。':'');
@@ -4838,7 +4859,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
  }
  function setup(){
   panel=document.createElement('aside');panel.id='field-guide-next';panel.hidden=true;panel.setAttribute('aria-label','阿弧发布的实验任务');
-  panel.innerHTML='<header><small id="fg-step"></small><div class="fg-row" style="margin:0"><button type="button" id="fg-fold" aria-expanded="true">收起</button></div></header><div class="fg-body"><label class="fg-chapter-select">章节 <select id="fg-chapters" aria-label="选择已解锁章节"></select></label><p id="fg-chapter-title"></p><ol id="fg-road" aria-label="本关进度"></ol><div class="fg-task-meta"><span id="fg-task-label" class="fg-task-label">现在做什么</span><button id="fg-repeat" class="fg-repeat" type="button">重听这步</button></div><h2 id="fg-title"></h2><p id="fg-question-copy" hidden></p><p id="fg-now-lead"></p><output id="fg-mobile-data"></output><p id="fg-prompt" class="fg-sr"></p><p id="fg-cue"></p><p id="fg-branch"></p><p id="fg-branch-focus"></p><form id="fg-write-evidence" hidden><label>记录 C 数值 <input id="fg-evidence-number" placeholder="含正负号，不写单位" inputmode="decimal" required></label><fieldset id="fg-relation"><legend>比较记录 C 和 <span id="fg-relation-ref">A</span></legend><div class="fg-relation-choices"><label><input type="radio" name="measuredRelation" value="greater" required> C 较大</label><label><input type="radio" name="measuredRelation" value="equal"> 两组接近</label><label><input type="radio" name="measuredRelation" value="less"> C 较小</label></div></fieldset><label>用自己的话说一句发现 <textarea id="fg-evidence-why" placeholder="不用再写组名、数值或公式" maxlength="200" rows="3" required></textarea></label><button data-main type="submit">核对证据</button></form><div class="fg-control" id="fg-controls" hidden><label id="fg-control-label" for="fg-move">调整量</label><input id="fg-move" type="range" min="0.6" max="2.6" step=".02" value="1"><output class="fg-number" id="fg-position" for="fg-move"></output></div><div class="fg-row" id="fg-quiz" hidden aria-label="选择现象"></div><div id="fg-reason" class="fg-reasons" hidden aria-label="选择原因"></div><div class="fg-row"><button type="button" id="fg-capture" data-main>记录读数</button><button type="button" id="fg-repair-scene" data-main hidden>恢复测量条件</button><button type="button" id="fg-hint">提示</button><button type="button" id="fg-use-rules" hidden>用规则继续</button><button type="button" id="fg-restart" hidden>重来本关</button><button type="button" id="fg-next" data-main hidden>进入下一章</button><button type="button" id="fg-finish" data-main hidden>结束本轮</button></div><p id="fg-feedback" role="status"></p><p class="fg-help" id="fg-help"></p></div>';
+  panel.innerHTML='<header><small id="fg-step"></small><div class="fg-row" style="margin:0"><button type="button" id="fg-fold" aria-expanded="true">收起</button></div></header><div class="fg-body"><label class="fg-chapter-select">章节 <select id="fg-chapters" aria-label="选择已解锁章节"></select></label><p id="fg-chapter-title"></p><ol id="fg-road" aria-label="本关进度"></ol><div class="fg-task-meta"><span id="fg-task-label" class="fg-task-label">现在做什么</span><button id="fg-repeat" class="fg-repeat" type="button">重听这步</button></div><h2 id="fg-title"></h2><p id="fg-question-copy" hidden></p><p id="fg-now-lead"></p><output id="fg-mobile-data"></output><p id="fg-prompt" class="fg-sr"></p><p id="fg-cue"></p><p id="fg-branch"></p><p id="fg-branch-focus"></p><form id="fg-write-evidence" novalidate hidden><label>记录 C 数值 <input id="fg-evidence-number" placeholder="含正负号，不写单位" inputmode="decimal" required></label><fieldset id="fg-relation"><legend>比较记录 C 和 <span id="fg-relation-ref">A</span></legend><div class="fg-relation-choices"><label><input type="radio" name="measuredRelation" value="greater" required> C 较大</label><label><input type="radio" name="measuredRelation" value="equal"> 两组接近</label><label><input type="radio" name="measuredRelation" value="less"> C 较小</label></div></fieldset><label>用自己的话说一句发现 <textarea id="fg-evidence-why" placeholder="不用再写组名、数值或公式" maxlength="200" rows="3" required></textarea></label><button data-main type="submit">核对证据</button><p id="fg-evidence-feedback" role="alert" hidden></p></form><div class="fg-control" id="fg-controls" hidden><label id="fg-control-label" for="fg-move">调整量</label><input id="fg-move" type="range" min="0.6" max="2.6" step=".02" value="1"><output class="fg-number" id="fg-position" for="fg-move"></output></div><div class="fg-row" id="fg-quiz" hidden aria-label="选择现象"></div><div id="fg-reason" class="fg-reasons" hidden aria-label="选择原因"></div><div class="fg-row"><button type="button" id="fg-capture" data-main>记录读数</button><button type="button" id="fg-repair-scene" data-main hidden>恢复测量条件</button><button type="button" id="fg-hint">提示</button><button type="button" id="fg-use-rules" hidden>用规则继续</button><button type="button" id="fg-restart" hidden>重来本关</button><button type="button" id="fg-next" data-main hidden>进入下一章</button><button type="button" id="fg-finish" data-main hidden>结束本轮</button></div><p id="fg-feedback" role="status"></p><p class="fg-help" id="fg-help"></p></div>';
   document.body.append(panel);
   const exitButton=document.createElement('button');
   exitButton.type='button';exitButton.id='fg-exit';exitButton.hidden=true;
@@ -4942,7 +4963,7 @@ function createFieldTutor({ask, hint, state, focusTask, onQuestion}){
   };
   el('repeat').onclick=()=>{tutor?.activity();tutor?.follow(el('prompt').textContent);};
   el('hint').onclick=()=>{tutor?.activity();const tip=['先猜，不用马上答对。等实测完再推翻或验证。','记录当前 '+c.metric+'；第一组调整量是 '+label(c.a)+'。',c.move,'把第二组读数和第一组对照，注意大小和正负号。',c.explain,'可以继续等老师选题，也可以用规则继续。',route?.question,'记录 C 是你刚测的，核对单位和负号。',c.next][stage];tutor?.follow(tip);};
-  el('write-evidence').addEventListener('input',()=>tutor?.activity());el('write-evidence').onsubmit=submitEvidence;el('use-rules').onclick=()=>startRoute(null);
+  el('write-evidence').addEventListener('input',e=>{tutor?.activity();if(e.target.closest('[aria-invalid=true]')){clearEvidenceError();message='';}});el('write-evidence').onsubmit=submitEvidence;el('use-rules').onclick=()=>startRoute(null);
   el('restart').onclick=reset;el('exit').onclick=()=>stop(true);el('next').onclick=()=>jump(chapter+1);el('finish').onclick=()=>stop(true);el('chapters').onchange=e=>jump(Number(e.target.value));
   el('fold').onclick=()=>{const open=el('fold').getAttribute('aria-expanded')==='true';panel.dataset.compact=String(open);el('fold').setAttribute('aria-expanded',String(!open));el('fold').textContent=open?'展开引导':'收起'};
  }
