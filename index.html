@@ -166,11 +166,36 @@ body[data-field-guided-lesson=true]:has(#fg-scene-guide:not([hidden])) #ws-ui .f
 .field-model-controls button{margin-top:5px}
 #fg-ai-state progress,#field-free-chat progress{display:block;width:100%;height:5px;margin-top:8px;accent-color:#a4d8db}
 #field-free-chat[hidden]{display:none!important}
-#field-free-chat{position:fixed;z-index:35;right:17px;bottom:125px;width:min(334px,calc(100vw - 34px));max-height:48dvh;overflow:auto;box-sizing:border-box;background:#0e1720f5;border:1px solid #48616e;border-radius:5px;color:#e7f3f8;padding:12px;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;box-shadow:0 12px 26px #0007;overscroll-behavior:contain}
-#field-free-chat header,#field-free-chat form{display:flex;align-items:center;gap:6px;justify-content:space-between}
-#field-free-chat input{flex:1;min-width:0;background:#101e27}
-#field-free-chat button,#field-free-chat input{color:#e1f3f8;border:1px solid #45606c;border-radius:3px;padding:6px;font:inherit;background:#162833}
-#field-free-chat button{cursor:pointer}#field-free-chat p{margin:8px 0}#field-free-chat form{margin-top:9px}
+#field-free-chat{position:fixed;z-index:35;inset:82px 16px 108px auto;width:306px;min-height:0;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;isolation:isolate;background:#151719;border:1px solid #35373b;border-radius:12px;color:#eef0f2;box-shadow:0 10px 24px #0005;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;animation:free-assist-in .22s cubic-bezier(.2,.75,.25,1);color-scheme:dark}
+#field-free-chat *,#field-free-chat *::before{box-sizing:border-box}
+#field-free-chat header{padding:14px 14px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#field-free-chat header strong{font-size:17px;font-weight:620;letter-spacing:.02em}
+#field-free-chat button{font:inherit;cursor:pointer;color:#e9ecef}
+#field-free-chat button[data-close]{width:36px;height:36px;flex:none;padding:0;border:0;border-radius:50%;background:#25282b;color:#d9dde1;display:grid;place-items:center}
+#field-free-chat button[data-close] svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#field-free-chat .ff-scroll{min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding:2px 16px 14px;scrollbar-width:thin}
+#field-free-chat .ff-empty{margin:1px 0;color:#adb2b9;font-size:13px;line-height:1.6}
+#field-free-chat .ff-scroll:has([data-response]:not(:empty)) .ff-empty{display:none}
+#field-free-chat [data-response]{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+#field-free-chat .ff-math{font:inherit;font-family:Cambria,"Times New Roman",serif;color:#fff;white-space:nowrap}
+#field-free-chat .ff-composer{flex:none;padding:9px 12px 11px;border-top:1px solid #303236;background:#191b1d}
+#field-free-chat form{display:flex;align-items:center;gap:7px;margin:0;min-height:46px;padding:4px 4px 4px 10px;border:1px solid #3e4145;border-radius:13px;background:#202225}
+#field-free-chat form:focus-within{border-color:#8a8f96}
+#field-free-chat input{width:0;min-width:0;flex:1;border:0;background:transparent;color:#f3f4f6;outline:none;padding:4px 0;font:inherit}
+#field-free-chat input::placeholder{color:#a8adb3}
+#field-free-chat button[type=submit]{flex:none;min-width:52px;min-height:34px;border:0;border-radius:9px;padding:3px 7px;background:#e9ebed;color:#191c20;font-weight:620}
+#field-free-chat button:focus-visible,#field-free-chat summary:focus-visible{outline:2px solid #b7c6d7;outline-offset:2px}
+#field-free-chat details{font-size:12px;color:#adb2b9;margin-top:8px;max-height:min(28dvh,150px);overflow:auto;overscroll-behavior:contain}
+#field-free-chat summary{width:max-content;max-width:100%;cursor:pointer;padding:2px 4px}
+#field-free-chat .field-model-controls{padding:4px;color:#bac0c7}
+#field-free-chat .field-model-controls button{display:block;margin-top:5px;padding:4px 8px;border:1px solid #4c5158;border-radius:7px;background:#24272b}
+#field-free-chat progress{accent-color:#c6cbd0}
+body:has(#ws-ui.mobile) #field-free-chat{inset:auto max(8px,env(safe-area-inset-right)) calc(78px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));width:auto;height:min(56dvh,440px);max-height:calc(100dvh - 146px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:16px 16px 8px 8px}
+body:has(#ws-ui.mobile) #field-free-chat input{font-size:16px}
+body:has(#ws-ui.mobile) #field-free-chat button[data-close]{height:44px;width:44px}
+body:has(#ws-ui.mobile) #field-free-chat button[type=submit]{min-height:44px}
+@keyframes free-assist-in{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#field-free-chat{animation:none}}
 #field-guide-next #fg-branch:not(:empty){display:table;padding:3px 7px;border:1px solid #5d6064;color:#e3e6ea;font-size:11px}
 #field-guide-next #fg-branch-focus:not(:empty){border-left:1px solid #979a9e;padding-left:8px}
 #fg-write-evidence{display:grid;gap:8px;margin:10px 0}
@@ -2586,7 +2611,7 @@ const particleLab=(()=>{
  addEventListener('pointerdown',e=>{if($('lab-context')&&!e.target.closest?.('#lab-context'))$('lab-context').hidden=true});
  addEventListener('wheel',e=>{if(!active||!e.target.closest?.('#space'))return;e.preventDefault();e.stopImmediatePropagation();zoomTarget=clamp(zoomTarget*Math.exp(-e.deltaY*.0008),.45,2.8)},{capture:true,passive:false});
  addEventListener('keydown',e=>{
-  if(!active)return;if(e.key==='Escape'&&!e.isComposing&&document.body.dataset.fieldGuidedLesson==='true'){e.preventDefault();e.stopImmediatePropagation();dispatchEvent(new Event('field:guided-exit'));return}if(e.target.closest?.('input:not([type=range]),textarea,select,[contenteditable]:not([contenteditable="false"])')){if(e.key==='Escape')e.target.blur();return}
+  if(!active)return;if(e.key==='Escape'&&!e.isComposing){const close=$('field-free-chat')?.querySelector('[data-close]');if(close&&!close.closest('[hidden]')){e.preventDefault();e.stopImmediatePropagation();close.click();return}}if(e.key==='Escape'&&!e.isComposing&&document.body.dataset.fieldGuidedLesson==='true'){e.preventDefault();e.stopImmediatePropagation();dispatchEvent(new Event('field:guided-exit'));return}if(e.target.closest?.('input:not([type=range]),textarea,select,[contenteditable]:not([contenteditable="false"])')){if(e.key==='Escape')e.target.blur();return}
   if(e.ctrlKey&&['z','y','d'].includes(e.key.toLowerCase())){e.preventDefault();e.stopImmediatePropagation();if(e.key.toLowerCase()==='d')$('lab-copy').click();else $(e.key.toLowerCase()==='y'||e.shiftKey?'lab-redo':'lab-undo').click();return}
   if(e.key==='Delete'){e.preventDefault();e.stopImmediatePropagation();$('lab-delete').click();return}
   if(e.code==='Space'){spaceDown=true;e.preventDefault()}
@@ -4270,11 +4295,25 @@ const FIELD_CPU=(()=>{
   return {mode:'free',title:chapter?.title||'自由实验',knowledge:chapter?.explain,objects:sources.map(({name,type,pos,q,size,rot,field,shape,enabled})=>({name,type,pos,q,size,rot,field,shape,enabled:enabled!==false})),probe:readings?{position:readings.position,field:readings.fieldDefined?readings.mag:null,potential:readings.potentialDefined?readings.v:null}:null};
  }
  function create(){
-  panel=document.createElement('aside');panel.id='field-free-chat';panel.hidden=true;panel.setAttribute('aria-label','自由实验助手');
-  panel.innerHTML='<header><strong>实验助手</strong><button data-close type="button">关闭</button></header><p>只在你提问时读取当前场景，不操作模型，也不判定闯关。</p><div data-model></div><form><input required maxlength="160" aria-label="关于当前实验的问题" placeholder="为什么这里的场强不一样？"><button type="submit">问</button></form><p role="status" data-response></p>';
+  panel=document.createElement('aside');panel.id='field-free-chat';panel.hidden=true;panel.setAttribute('aria-labelledby','ff-title');
+  panel.innerHTML='<header><strong id="ff-title">实验助手</strong><button data-close type="button" aria-label="关闭实验助手"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></header><div class="ff-scroll"><p class="ff-empty">可以问当前场景的读数，也可以问背后的物理原因。</p><div data-response role="status" aria-live="polite" aria-atomic="true"></div></div><div class="ff-composer"><form><input required maxlength="160" aria-label="关于当前实验的问题" placeholder="问问当前实验…" enterkeyhint="send"><button type="submit">发送</button></form><details><summary>模型设置</summary><div data-model></div></details></div>';
   document.body.append(panel);window.FIELD_MODEL.bind(panel.querySelector('[data-model]'));
   const f=panel.querySelector('form'),input=f.querySelector('input'),out=panel.querySelector('[data-response]');
-  panel.querySelector('[data-close]').onclick=()=>{panel.hidden=true;};
+  const origin=()=>document.querySelector('#ws-ui.mobile [data-action="mobile-more"]')||document.querySelector('#ws-ui [data-action="assistant"]');
+  const close=()=>{panel.hidden=true;origin()?.focus({preventScroll:true});};
+  panel.querySelector('[data-close]').onclick=close;
+  const renderResponse=text=>{
+   const nodes=String(text).split(/(\*\*[^*]+\*\*|\$[^$\n]+\$)/g).map(part=>{
+    if(part.startsWith('**')&&part.endsWith('**')){const el=document.createElement('strong');el.textContent=part.slice(2,-2);return el;}
+    if(part.startsWith('$')&&part.endsWith('$')){
+     const el=document.createElement('span');el.className='ff-math';
+     el.textContent=part.slice(1,-1).replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'($1) / ($2)').replace(/\\cdot|\\times/g,' × ').replace(/\^\{?([23])\}?/g,(_,n)=>n==='2'?'²':'³');
+     return el;
+    }
+    return document.createTextNode(part);
+   });
+   out.replaceChildren(...nodes);out.parentElement.scrollTop=0;
+  };
   f.onsubmit=async evt=>{
    evt.preventDefault();const q=input.value.trim();if(!q||!document.body.classList.contains('ws-active'))return;const scene=snapshot();
    if(!window.FIELD_MODEL.getState().ready){
@@ -4282,8 +4321,8 @@ const FIELD_CPU=(()=>{
     const number=(v,u)=>Number.isFinite(v)?Number(v.toPrecision(4))+' '+u:'未定义';
     out.textContent='场景读数（非 AI） · E：'+number(scene.probe.field,'N/C')+'；V：'+number(scene.probe.potential,'V')+'。启用 Qwen 后可进一步提问。';return;
    }
-   out.textContent='Qwen 正在读取当前场景…';
-   try{out.textContent='Qwen · '+await window.FIELD_MODEL.answer(q,scene);}catch(e){out.textContent='当前没有模型回答。可继续用原工作台测量。';}
+   renderResponse('正在读取当前场景…');
+   try{renderResponse(await window.FIELD_MODEL.answer(q,scene));}catch(e){renderResponse('当前没有模型回答。可继续用原工作台测量。');}
   };
   new MutationObserver(()=>{if(!document.body.classList.contains('ws-active')||document.body.dataset.fieldGuidedLesson)panel.hidden=true;}).observe(document.body,{attributes:true,attributeFilter:['class','data-field-guided-lesson']});
  }
@@ -4291,7 +4330,7 @@ const FIELD_CPU=(()=>{
   if(document.body.dataset.fieldGuidedLesson)return;
   if(!panel)create();
   panel.hidden=!panel.hidden;
-  if(!panel.hidden){window.FIELD_MODEL.auto();panel.querySelector('input').focus();}
+  if(!panel.hidden){window.FIELD_MODEL.auto();panel.querySelector(document.querySelector('#ws-ui.mobile')?'[data-close]':'input').focus({preventScroll:true});}
  });
 })();
 
